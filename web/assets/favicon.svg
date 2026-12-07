@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ITVEC">
+  <rect width="64" height="64" rx="14" fill="#1b365d"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#c59b27" stroke-width="2.5"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#c59b27" letter-spacing="1">VEC</text>
+</svg>
