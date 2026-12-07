@@ -4,7 +4,9 @@
 **Objetivo:** Elevar la calidad visual, funcional, de accesibilidad y experiencia de usuario de la página web del Instituto Teológico Vida en Cristo (ITVEC), manteniendo el principio de costo **$0/mes** (HTML + CSS + JS Vanilla).
 
 ## 1. Mejoras de Identidad Visual y Diseño
+- **Logo oficial ITVEC:** Se integró `Logo IBLVEC OK.jpg` como `web/assets/logo-itvec.jpg` en la barra de navegación de `web/index.html` y `web/inscripcion.html`, y como `og:image` para vistas previas en redes/WhatsApp.
 - **Favicon institucional:** Se creó `web/assets/favicon.svg` con el emblema "VEC" en azul marino (`#1b365d`) y dorado (`#c59b27`).
+- **Corrección de contraste en botón de inscripción:** Se ajustó la regla CSS `.nav-links a:not(.btn)` en `web/css/styles.css` para que el botón `"Inscribirme"` mantenga texto blanco (`#ffffff`) sobre fondo azul institucional.
 - **Tipografía web oficial:** Se cargaron las fuentes **Inter** (lectura y formularios) y **Playfair Display** (títulos institucionales) en `web/index.html`, `web/inscripcion.html` y `web/css/tokens.css`.
 - **Metadatos sociales (Open Graph):** Se añadieron etiquetas `og:title`, `og:description`, `og:type`, `og:locale` y `theme-color` en `web/index.html` para que al compartir el enlace por WhatsApp se muestre una vista previa profesional.
 - **Jerarquía de precios:** Se diferenció visualmente la tarjeta de **Grupo Familiar** con la etiqueta `"Mayor ahorro · Hasta 30% dto."` frente a la tarjeta de **Matrícula Personal**.
@@ -23,6 +25,8 @@
 - **WhatsApp Business oficial:** `+57 322 230 22 36` (`573222302236`) — canal confirmado para envío de comprobantes de pago y atención de dudas.
 - **Cuenta Nequi / Daviplata oficial:** `3222302236` a nombre de **Camilo Chinchilla** *(confirmado el 7 de diciembre de 2026; reemplaza la referencia anterior del manual base)*.
 
-## 4. Conexión y Próximos Pasos
+## 4. Conexión y Publicación Realizadas
 1. **Supabase conectado (7 de diciembre de 2026):** Se configuraron `url` (`https://yymbnwaphjbzalodkwku.supabase.co`) y la llave pública `publishable` (`anonKey`) en `web/js/config.js`. Se verificó que la tabla `public.inscripciones` existe y que RLS bloquea correctamente `SELECT` para el rol público `anon`.
-2. **Publicación en GitHub Pages (`camiloska1@gmail.com`):** Subir el repositorio con `.github/workflows/deploy-pages.yml` y activar **Settings → Pages → Source: GitHub Actions**.
+2. **Publicación en GitHub Pages completada (7 de diciembre de 2026):** Repositorio oficial `Itvidaencristo/ITVEC` con despliegue automático activo (`.github/workflows/deploy-pages.yml`).
+   - **Página principal en vivo:** `https://itvidaencristo.github.io/ITVEC/`
+   - **Formulario de inscripción en vivo:** `https://itvidaencristo.github.io/ITVEC/inscripcion.html`
