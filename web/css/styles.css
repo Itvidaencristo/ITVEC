@@ -75,6 +75,7 @@ summary:focus-visible {
   font-weight: 700;
   font-size: 1.05rem;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand:hover {
@@ -162,13 +163,18 @@ summary:focus-visible {
   transform: translateY(1px);
 }
 
-.btn-primary {
+.btn-primary,
+a.btn-primary,
+.nav-links a.btn-primary {
   background: var(--color-primary);
   color: #ffffff;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+a.btn-primary:hover,
+.nav-links a.btn-primary:hover {
   background: var(--color-primary-dark);
+  color: #ffffff;
 }
 
 .btn-accent {
@@ -320,6 +326,8 @@ summary:focus-visible {
 
 .section-subtitle {
   color: var(--color-text-muted);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Cards y Grids */
@@ -352,6 +360,14 @@ summary:focus-visible {
   color: var(--color-primary);
   margin-bottom: 0.65rem;
   font-size: 1.15rem;
+}
+
+.card p,
+.hero p:not(.hero-quote),
+.faq-item p,
+.alert-box {
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* Docentes */
@@ -483,6 +499,7 @@ table.pensum-table th {
 .price-note {
   font-size: 0.85rem;
   color: var(--color-text-muted);
+  text-align: left !important;
 }
 
 .alert-box {
