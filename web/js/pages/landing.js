@@ -1,4 +1,5 @@
 import { DOCENTES, PENSUM_SEMESTRES } from '../data/pensum-data.js';
+import { initContentProtection } from '../services/protect.js';
 
 function initNavToggle() {
   const toggle = document.getElementById('navToggle');
@@ -123,6 +124,7 @@ function renderPensum() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initContentProtection();
   initNavToggle();
   renderDocentes();
   renderPensum();
