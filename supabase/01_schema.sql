@@ -83,6 +83,12 @@ alter table public.inscripciones enable row level security;
 alter table public.integrantes_grupo enable row level security;
 alter table public.documentos_inscripcion enable row level security;
 
+-- Permisos de tabla explícitos para el rol público (solo INSERT; sin SELECT/UPDATE/DELETE)
+grant usage on schema public to anon, authenticated;
+grant insert on table public.inscripciones to anon, authenticated;
+grant insert on table public.integrantes_grupo to anon, authenticated;
+grant insert on table public.documentos_inscripcion to anon, authenticated;
+
 -- Políticas de inserción pública controlada
 drop policy if exists "Permitir registro publico de inscripciones" on public.inscripciones;
 create policy "Permitir registro publico de inscripciones"
