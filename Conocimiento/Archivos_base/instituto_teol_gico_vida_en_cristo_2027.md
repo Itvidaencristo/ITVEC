@@ -81,40 +81,40 @@ Los requisitos para ser admitidos en el Instituto Teológico Vida en Cristo (ITV
 * Debe tener una carta de recomendación actualizada de los Pastores de la Iglesia donde se congrega.
 * Debe tener acceso a internet y un conocimiento básico del manejo de este o en dado caso tener a alguien que le ayude a conectarse a las clases.
 * Debe llenar el formulario de inscripción en línea enviado por la Institución.
-* Toda la documentación que se requiera deberá presentarse posteriormente a la inscripción.
+* Los estudiantes antiguos **no requieren** presentar documentación adicional.
 
 #### 1.4.2 Documentación
 
-La documentación requerida dentro del proceso de admisión es la siguiente:
+La documentación requerida dentro del proceso de admisión (aplica únicamente para **estudiantes nuevos**; los estudiantes antiguos no requieren documentación) es la siguiente:
 * Documento de identidad al 150%.
-* 2 fotos 3x4.
+* 1 foto 3x4.
 * Certificación de membresía de su Iglesia en la que se congrega.
 * Carta de recomendación de los pastores de su Iglesia.
 * Pantallazo de envío formulario de inscripción.
-* Recibo de pago matrícula (estudiantes antiguos y nuevos).
+* Recibo de pago matrícula.
 * Certificación de beca para descuento en pensión semestre actual (casos especiales).
-* Recibo de pago primer mes pensión (estudiantes antiguos y nuevos que pagan mensual).
-* Certificado de semestre aprobado con el discriminado de las notas por materia (estudiantes antiguos).
-* Constancia de habilitaciones y recuperaciones de materias (estudiantes antiguos).
+* Recibo de pago primer mes pensión (para quienes pagan mensual).
 
-> **Nota:** Enviar documentos al correo `itvidaencristo@gmail.com`.
+> **Nota:** Enviar documentos al correo `itvidaencristo@gmail.com` o adjuntarlos en el formulario de inscripción en línea.
 
 #### 1.4.3 Procesos de becado
 
-La institución otorgará media beca a los estudiantes que se destaquen en el semestre en los siguientes aspectos:
+La institución otorgará **media beca** (beneficio máximo otorgado) a los estudiantes que se destaquen en el semestre en los siguientes aspectos:
 * Calificaciones con un promedio de 4.5 por semestre cursado.
 * Puntualidad en los pagos.
 * Puntualidad en el ingreso al aula virtual.
 * No haber tenido que habilitar ninguna materia.
 * No haber tenido que recuperar ninguna materia.
 
-> **Nota:** Se escogerá el mejor estudiante para el otorgamiento de una beca completa.
+> **Nota:** El estudiante destacado recibirá **media beca** (no aplica beca completa).
 
 ---
 
 ## 2. COSTOS
 
 A continuación, se relacionan los costos asociados para cursar el semestre en el Instituto Teológico VEC.
+
+> **Nota:** Los costos de matrícula y demás conceptos académicos aumentan año a año según el Índice de Precios al Consumidor (IPC) y otros indicadores económicos.
 
 ### 2.1 Matrícula
 

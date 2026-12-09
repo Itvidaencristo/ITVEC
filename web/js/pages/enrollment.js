@@ -95,6 +95,24 @@ function initEnrollmentPage() {
 
   initCopyButtons();
 
+  const antiguoCheckbox = document.getElementById('esEstudianteAntiguo');
+  const documentacionSection = document.getElementById('documentacionSection');
+  const antiguoDocNotice = document.getElementById('antiguoDocNotice');
+  const requiredDocIds = ['docIdentidad', 'docFoto', 'docMembresia', 'docCartaPastoral'];
+
+  function toggleDocumentacion() {
+    const esAntiguo = Boolean(antiguoCheckbox?.checked);
+    if (documentacionSection) documentacionSection.classList.toggle('hidden', esAntiguo);
+    if (antiguoDocNotice) antiguoDocNotice.classList.toggle('hidden', !esAntiguo);
+    requiredDocIds.forEach((id) => {
+      const inp = document.getElementById(id);
+      if (inp) inp.required = !esAntiguo;
+    });
+  }
+
+  antiguoCheckbox?.addEventListener('change', toggleDocumentacion);
+  toggleDocumentacion();
+
   const fileIds = ['docIdentidad', 'docFoto', 'docMembresia', 'docCartaPastoral', 'docNotasPrevias'];
   fileIds.forEach((id) => {
     const input = document.getElementById(id);
@@ -213,32 +231,36 @@ function initEnrollmentPage() {
         }
       }
 
-      // Recolectar archivos adjuntos
-      const camposArchivo = [
-        { id: 'docIdentidad', tipo: 'documento_identidad_150', requerido: true },
-        { id: 'docFoto', tipo: 'foto_3x4', requerido: true },
-        { id: 'docMembresia', tipo: 'certificado_membresia', requerido: true },
-        { id: 'docCartaPastoral', tipo: 'carta_recomendacion_pastoral', requerido: true },
-        { id: 'docNotasPrevias', tipo: 'certificado_semestre_anterior', requerido: false },
-      ];
+      const esEstudianteAntiguo = document.getElementById('esEstudianteAntiguo').checked;
 
+      // Recolectar archivos adjuntos únicamente para estudiantes nuevos
       const archivos = [];
-      for (const campo of camposArchivo) {
-        const input = document.getElementById(campo.id);
-        const file = input?.files?.[0];
-        if (campo.requerido && !file) {
-          throw new Error(`Falta adjuntar el archivo obligatorio: ${campo.tipo.replaceAll('_', ' ')}.`);
-        }
-        if (file) {
-          if (file.size > MAX_FILE_SIZE) {
-            throw new Error(`El archivo "${file.name}" supera el límite de 5 MB.`);
+      if (!esEstudianteAntiguo) {
+        const camposArchivo = [
+          { id: 'docIdentidad', tipo: 'documento_identidad_150', requerido: true },
+          { id: 'docFoto', tipo: 'foto_3x4', requerido: true },
+          { id: 'docMembresia', tipo: 'certificado_membresia', requerido: true },
+          { id: 'docCartaPastoral', tipo: 'carta_recomendacion_pastoral', requerido: true },
+          { id: 'docNotasPrevias', tipo: 'otros_soportes', requerido: false },
+        ];
+
+        for (const campo of camposArchivo) {
+          const input = document.getElementById(campo.id);
+          const file = input?.files?.[0];
+          if (campo.requerido && !file) {
+            throw new Error(`Falta adjuntar el archivo obligatorio: ${campo.tipo.replaceAll('_', ' ')}.`);
           }
-          archivos.push({ tipo: campo.tipo, file });
+          if (file) {
+            if (file.size > MAX_FILE_SIZE) {
+              throw new Error(`El archivo "${file.name}" supera el límite de 5 MB.`);
+            }
+            archivos.push({ tipo: campo.tipo, file });
+          }
         }
       }
 
       const payload = {
-        esEstudianteAntiguo: document.getElementById('esEstudianteAntiguo').checked,
+        esEstudianteAntiguo,
         nombreCompleto: document.getElementById('nombreCompleto').value.trim(),
         documentoIdentidad: document.getElementById('documentoIdentidad').value.trim(),
         edad: document.getElementById('edad').value,

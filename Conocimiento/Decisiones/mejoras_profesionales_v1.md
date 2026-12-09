@@ -30,3 +30,10 @@
 2. **Publicación en GitHub Pages completada (7 de diciembre de 2026):** Repositorio oficial `Itvidaencristo/ITVEC` con despliegue automático activo (`.github/workflows/deploy-pages.yml`).
    - **Página principal en vivo:** `https://itvidaencristo.github.io/ITVEC/`
    - **Formulario de inscripción en vivo:** `https://itvidaencristo.github.io/ITVEC/inscripcion.html`
+3. **Actualización académica y redes sociales (9 de diciembre de 2026):**
+   - Se actualizó `Conocimiento/Archivos_base/instituto_teol_gico_vida_en_cristo_2027.md`, `web/index.html`, `web/inscripcion.html` y `web/js/pages/enrollment.js`:
+     - Los estudiantes antiguos no requieren documentación (el formulario oculta y omite la carga de documentos cuando está marcada la opción de estudiante antiguo).
+     - Se ajustó el requisito a **1 foto 3x4**.
+     - Se aclaró que los costos aumentan año a año según el **IPC y otros indicadores**.
+     - Se actualizó el incentivo académico a **media beca** (sin beca completa).
+     - Se añadieron íconos con enlace en el pie de página hacia **YouTube** (`@ITVIDAENCRISTO`), **Facebook** (`1559137247273678`) e **Instagram** (`itvidaencristo`).
