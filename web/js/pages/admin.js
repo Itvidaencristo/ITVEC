@@ -204,20 +204,20 @@ async function initAdmin() {
     descargarExcelCsv(filtradas);
   });
 
-  document.getElementById('deletePreBtn')?.addEventListener('click', async () => {
-    const cantidad = todasLasFilas.filter((r) => r.estado_pago === 'preinscrito').length;
+  document.getElementById('deleteAllBtn')?.addEventListener('click', async () => {
+    const cantidad = todasLasFilas.length;
     if (cantidad === 0) {
-      alert('No hay registros en estado "preinscrito" para eliminar.');
+      alert('La base de datos ya está vacía.');
       return;
     }
 
     const paso1 = confirm(
-      `ATENCIÓN: Vas a eliminar ${cantidad} registro(s) en estado "preinscrito".\n\n¿Ya descargaste primero el respaldo en Excel (.csv)?`
+      `ATENCIÓN: Vas a eliminar TODOS los ${cantidad} registro(s) de la base de datos (preinscritos, pendientes de pago y demás).\n\n¿Ya descargaste primero el respaldo en Excel (.csv)?`
     );
     if (!paso1) return;
 
     const confirmTexto = prompt(
-      `Confirmación final: escribe ELIMINAR en mayúsculas para borrar definitivamente ${cantidad} preinscrito(s):`
+      `Confirmación final: escribe ELIMINAR en mayúsculas para vaciar definitivamente los ${cantidad} registro(s):`
     );
     if (confirmTexto !== 'ELIMINAR') {
       alert('Operación cancelada. No se eliminó ningún registro.');
@@ -229,16 +229,16 @@ async function initAdmin() {
     const { error } = await client
       .from('inscripciones')
       .delete()
-      .eq('estado_pago', 'preinscrito');
+      .neq('id', '00000000-0000-0000-0000-000000000000');
 
     if (error) {
-      errBox.textContent = `No se pudieron eliminar los preinscritos: ${error.message}`;
+      errBox.textContent = `No se pudo vaciar la base de datos: ${error.message}`;
       errBox.classList.remove('hidden');
       return;
     }
 
     await cargarRegistros(client);
-    alert(`Se eliminaron ${cantidad} registro(s) de preinscritos correctamente.`);
+    alert(`Se eliminaron ${cantidad} registro(s) correctamente. La base de datos quedó limpia.`);
   });
 
   document.querySelectorAll('#estadoFilterTabs .tab-btn').forEach((btn) => {
