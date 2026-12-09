@@ -51,7 +51,7 @@ $$;
 grant execute on function public.completar_preinscripcion(text, text, text, integer, integer, integer) to anon, authenticated;
 
 -- 3. Permisos y políticas para el administrador autenticado (web/admin.html)
-grant select, update on table public.inscripciones to authenticated;
+grant select, update, delete on table public.inscripciones to authenticated;
 grant select on table public.integrantes_grupo to authenticated;
 grant select on table public.documentos_inscripcion to authenticated;
 
@@ -67,6 +67,12 @@ create policy "Admin actualiza inscripciones"
   to authenticated
   using (true)
   with check (true);
+
+drop policy if exists "Admin elimina inscripciones" on public.inscripciones;
+create policy "Admin elimina inscripciones"
+  on public.inscripciones for delete
+  to authenticated
+  using (true);
 
 drop policy if exists "Admin lee integrantes" on public.integrantes_grupo;
 create policy "Admin lee integrantes"

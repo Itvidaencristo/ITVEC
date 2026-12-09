@@ -204,6 +204,43 @@ async function initAdmin() {
     descargarExcelCsv(filtradas);
   });
 
+  document.getElementById('deletePreBtn')?.addEventListener('click', async () => {
+    const cantidad = todasLasFilas.filter((r) => r.estado_pago === 'preinscrito').length;
+    if (cantidad === 0) {
+      alert('No hay registros en estado "preinscrito" para eliminar.');
+      return;
+    }
+
+    const paso1 = confirm(
+      `ATENCIÓN: Vas a eliminar ${cantidad} registro(s) en estado "preinscrito".\n\n¿Ya descargaste primero el respaldo en Excel (.csv)?`
+    );
+    if (!paso1) return;
+
+    const confirmTexto = prompt(
+      `Confirmación final: escribe ELIMINAR en mayúsculas para borrar definitivamente ${cantidad} preinscrito(s):`
+    );
+    if (confirmTexto !== 'ELIMINAR') {
+      alert('Operación cancelada. No se eliminó ningún registro.');
+      return;
+    }
+
+    const errBox = document.getElementById('adminError');
+    errBox.classList.add('hidden');
+    const { error } = await client
+      .from('inscripciones')
+      .delete()
+      .eq('estado_pago', 'preinscrito');
+
+    if (error) {
+      errBox.textContent = `No se pudieron eliminar los preinscritos: ${error.message}`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    await cargarRegistros(client);
+    alert(`Se eliminaron ${cantidad} registro(s) de preinscritos correctamente.`);
+  });
+
   document.querySelectorAll('#estadoFilterTabs .tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#estadoFilterTabs .tab-btn').forEach((b) => b.classList.remove('active'));
