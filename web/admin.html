@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrativo — Instituto Teológico Vida en Cristo</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/tokens.css?v=7" />
+  <link rel="stylesheet" href="./css/styles.css?v=7" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo-itvec.jpg" alt="Logo ITVEC" class="brand-logo" width="48" height="48" />
+        <span>ITVEC · Secretaría y Admisiones</span>
+      </a>
+      <div style="display: flex; gap: 0.65rem; align-items: center;">
+        <button id="logoutBtn" type="button" class="btn btn-outline btn-sm hidden">Cerrar sesión</button>
+        <a href="./index.html" class="nav-back">← Volver al inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <!-- Login -->
+      <section id="loginSection" class="card" style="max-width: 460px; margin: 0 auto;">
+        <div class="section-eyebrow">Acceso Privado</div>
+        <h1 class="section-title" style="font-size: 1.65rem;">Panel de Preinscripciones</h1>
+        <p style="font-size: 0.92rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
+          Ingresa con tu usuario administrativo de Supabase para consultar la base de datos, contactar por WhatsApp y descargar el archivo para Excel.
+        </p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="adminEmail">Correo electrónico *</label>
+            <input id="adminEmail" type="email" required placeholder="itvidaencristo@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Contraseña *</label>
+            <input id="adminPassword" type="password" required />
+          </div>
+          <div id="loginError" class="alert-box warning hidden" style="margin-bottom: 1rem;"></div>
+          <button id="loginBtn" type="submit" class="btn btn-primary" style="width: 100%;">
+            Iniciar sesión
+          </button>
+        </form>
+      </section>
+
+      <!-- Dashboard -->
+      <section id="dashboardSection" class="hidden">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+          <div>
+            <div class="section-eyebrow">Base de Datos en Vivo</div>
+            <h1 class="section-title" style="margin-bottom: 0;">Preinscritos e Inscritos 2027</h1>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+            <button id="refreshBtn" type="button" class="btn btn-outline btn-sm">Actualizar</button>
+            <button id="exportExcelBtn" type="button" class="btn btn-accent btn-sm">
+              Descargar Excel (.csv)
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs" id="estadoFilterTabs" style="margin-bottom: 1.25rem;">
+          <button type="button" class="tab-btn active" data-filter="todos">Todos</button>
+          <button type="button" class="tab-btn" data-filter="preinscrito">Preinscritos</button>
+          <button type="button" class="tab-btn" data-filter="pendiente_whatsapp">Pendientes pago</button>
+          <button type="button" class="tab-btn" data-filter="verificado">Verificados</button>
+        </div>
+
+        <div id="adminError" class="alert-box warning hidden" style="margin-bottom: 1rem;"></div>
+
+        <div class="pensum-table-wrap">
+          <table class="pensum-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>WhatsApp</th>
+                <th>Correo / Iglesia</th>
+                <th>Tipo / Valor</th>
+                <th>Estado</th>
+                <th>Contactar</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/pages/admin.js"></script>
+</body>
+</html>

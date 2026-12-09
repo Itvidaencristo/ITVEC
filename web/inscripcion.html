@@ -44,9 +44,24 @@
         </p>
       </div>
 
+      <!-- Selector de Modo: Preinscripción vs Inscripción Completa -->
+      <div class="tabs" role="tablist" style="margin-bottom: 1.5rem;">
+        <button id="tabPreinscripcion" type="button" role="tab" aria-selected="false" class="tab-btn">
+          1. Preinscripción rápida (solo datos, sin pago aún)
+        </button>
+        <button id="tabCompleta" type="button" role="tab" aria-selected="true" class="tab-btn active">
+          2. Inscripción completa / Subir documentos y pagar
+        </button>
+      </div>
+
       <!-- Formulario -->
       <section id="enrollmentFormSection" class="form-layout">
         <form id="enrollmentForm" class="card">
+          <div id="codigoPreinscripcionWrapper" class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="codigoPreinscripcion">¿Ya te preinscribiste antes? Ingresa tu código (opcional)</label>
+            <input id="codigoPreinscripcion" type="text" placeholder="Ej. ITVEC-2027-A1B2 (déjalo vacío si es tu primer registro)" />
+          </div>
+
           <h2 class="form-section-title">1. Datos del Estudiante Titular</h2>
 
           <div class="checkbox-row">
@@ -225,19 +240,25 @@
 
       <!-- Pantalla de Éxito -->
       <section id="enrollmentSuccessSection" class="card hidden" style="max-width: 720px; margin: 0 auto;">
-        <div class="section-eyebrow" style="color: var(--color-success);">¡Inscripción Registrada!</div>
+        <div id="successEyebrow" class="section-eyebrow" style="color: var(--color-success);">¡Inscripción Registrada!</div>
         <h2 class="section-title">
           Tu código: <span id="successCode"></span>
           <button type="button" id="copySuccessCodeBtn" class="btn-copy" data-copy="">Copiar código</button>
         </h2>
         <p id="successModeNote" style="margin-bottom: 1.25rem;"></p>
 
-        <div class="alert-box info" style="margin-bottom: 1.5rem;">
+        <div id="successPaymentBox" class="alert-box info" style="margin-bottom: 1.5rem;">
           <strong>Siguiente paso para completar tu matrícula:</strong><br />
           1. Realiza la transferencia por <strong id="successAmount"></strong> a Nequi o Daviplata:
           <strong id="successNequi"></strong>
           <button type="button" class="btn-copy" data-copy="3222302236">Copiar número</button>.<br />
           2. Haz clic en el botón de WhatsApp para enviarnos tu código de inscripción y el comprobante de pago.
+        </div>
+
+        <div id="successPreBox" class="alert-box info hidden" style="margin-bottom: 1.5rem;">
+          <strong>¡Preinscripción guardada!</strong><br />
+          Nuestro equipo se comunicará contigo al WhatsApp que registraste para orientarte.<br />
+          Cuando decidas formalizar tu matrícula, vuelve a esta página con tu código <strong id="successPreCodeInline"></strong>, elige <strong>"Inscripción completa / Subir documentos y pagar"</strong> y adjunta tus documentos o comprobante.
         </div>
 
         <a

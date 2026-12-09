@@ -15,7 +15,7 @@ export function isSupabaseConfigured() {
   );
 }
 
-async function getSupabaseClient() {
+export async function getSupabaseClient() {
   if (!isSupabaseConfigured()) return null;
   if (!supabaseClientPromise) {
     supabaseClientPromise = import('https://esm.sh/@supabase/supabase-js@2').then(
@@ -39,9 +39,13 @@ function sanitizarNombreArchivo(nombre) {
  * Importante: se genera el UUID en el cliente para poder insertar sin `.select()`
  * y mantener bloqueado el `SELECT` público mediante RLS.
  */
-export async function registrarInscripcion(payload, archivos) {
-  const inscripcionId = crypto.randomUUID();
-  const codigoInscripcion = generarCodigoInscripcion();
+export async function registrarInscripcion(payload, archivos, opciones = {}) {
+  const esPreinscripcion = Boolean(opciones.esPreinscripcion);
+  const codigoExistente = (opciones.codigoExistente || '').trim().toUpperCase();
+  const client = await getSupabaseClient();
+
+  let inscripcionId = crypto.randomUUID();
+  let codigoInscripcion = codigoExistente || generarCodigoInscripcion();
 
   const registroPrincipal = {
     id: inscripcionId,
@@ -61,15 +65,14 @@ export async function registrarInscripcion(payload, archivos) {
     iglesia_congregacion: payload.iglesiaCongregacion,
     tiene_acceso_internet: payload.tieneAccesoInternet,
     acepta_requisitos: payload.aceptaRequisitos,
-    estado_pago: 'pendiente_whatsapp',
+    estado_pago: esPreinscripcion ? 'preinscrito' : 'pendiente_whatsapp',
   };
-
-  const client = await getSupabaseClient();
 
   if (!client) {
     // Modo simulación local (sin llaves configuradas)
     const simulacion = {
       modo: 'local',
+      esPreinscripcion,
       registroPrincipal,
       integrantes: payload.integrantes || [],
       archivos: archivos.map((a) => ({
@@ -82,16 +85,32 @@ export async function registrarInscripcion(payload, archivos) {
     const existentes = JSON.parse(localStorage.getItem('itvec_inscripciones_demo') || '[]');
     existentes.push(simulacion);
     localStorage.setItem('itvec_inscripciones_demo', JSON.stringify(existentes));
-    return { ok: true, modo: 'local', codigoInscripcion, inscripcionId };
+    return { ok: true, modo: 'local', codigoInscripcion, inscripcionId, esPreinscripcion };
   }
 
-  // 1. Insertar inscripción principal
-  const { error: errInscripcion } = await client
-    .from('inscripciones')
-    .insert([registroPrincipal]);
+  if (codigoExistente && !esPreinscripcion) {
+    // Completar una preinscripción previa usando el código
+    const { data: rpcId, error: errRpc } = await client.rpc('completar_preinscripcion', {
+      p_codigo: codigoExistente,
+      p_tipo_inscripcion: payload.tipoInscripcion,
+      p_modalidad_pago: payload.modalidadPago,
+      p_cantidad_personas: payload.calculo.personas,
+      p_valor_unitario: payload.calculo.valorSemestrePorPersona,
+      p_valor_total: payload.calculo.totalSemestre,
+    });
+    if (errRpc) {
+      throw new Error(`No se pudo completar la preinscripción ${codigoExistente}: ${errRpc.message}`);
+    }
+    inscripcionId = rpcId;
+  } else {
+    // 1. Insertar inscripción o preinscripción principal
+    const { error: errInscripcion } = await client
+      .from('inscripciones')
+      .insert([registroPrincipal]);
 
-  if (errInscripcion) {
-    throw new Error(`Error guardando inscripción: ${errInscripcion.message}`);
+    if (errInscripcion) {
+      throw new Error(`Error guardando inscripción: ${errInscripcion.message}`);
+    }
   }
 
   // 2. Insertar integrantes adicionales si es grupo familiar
@@ -154,5 +173,5 @@ export async function registrarInscripcion(payload, archivos) {
     }
   }
 
-  return { ok: true, modo: 'supabase', codigoInscripcion, inscripcionId };
+  return { ok: true, modo: 'supabase', codigoInscripcion, inscripcionId, esPreinscripcion };
 }

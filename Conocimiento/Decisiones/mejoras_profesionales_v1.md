@@ -37,3 +37,7 @@
      - Se aclaró que los costos aumentan año a año según el **IPC y otros indicadores**.
      - Se actualizó el incentivo académico a **media beca** (sin beca completa).
      - Se añadieron íconos con enlace en el pie de página hacia **YouTube** (`@ITVIDAENCRISTO`), **Facebook** (`1559137247273678`) e **Instagram** (`itvidaencristo`).
+4. **Flujo de Preinscripción, Completar Matrícula y Panel Excel (9 de diciembre de 2026):**
+   - Se añadió la pestaña **"Preinscripción rápida"** en `web/inscripcion.html` para registrar datos básicos (`estado_pago = 'preinscrito'`) sin documentos ni pago inmediato, y la opción de **"Inscripción completa / Subir documentos y pagar"** ingresando el código de preinscripción.
+   - Se creó `supabase/03_preinscripcion_y_admin.sql` con el estado `'preinscrito'`, la función segura `completar_preinscripcion(...)` y permisos RLS para el administrador autenticado.
+   - Se creó `web/admin.html` y `web/js/pages/admin.js` (protegidos con Supabase Auth) para consultar registros, abrir WhatsApp directo con cada preinscrito y descargar la base de datos en **Excel (`.csv` UTF-8 BOM)**.

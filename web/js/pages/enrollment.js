@@ -71,6 +71,13 @@ function initEnrollmentPage() {
   const cantidadWrapper = document.getElementById('cantidadPersonasWrapper');
   const cantidadInput = document.getElementById('cantidadPersonas');
   const integrantesContainer = document.getElementById('integrantesContainer');
+  const tabPreinscripcion = document.getElementById('tabPreinscripcion');
+  const tabCompleta = document.getElementById('tabCompleta');
+  const codigoPreWrapper = document.getElementById('codigoPreinscripcionWrapper');
+  const codigoPreInput = document.getElementById('codigoPreinscripcion');
+  const submitBtnEl = document.getElementById('submitBtn');
+
+  let modoRegistro = 'completa'; // 'preinscripcion' | 'completa'
 
   const resumenTipo = document.getElementById('resumenTipo');
   const resumenModalidad = document.getElementById('resumenModalidad');
@@ -101,17 +108,47 @@ function initEnrollmentPage() {
   const requiredDocIds = ['docIdentidad', 'docFoto', 'docMembresia', 'docCartaPastoral'];
 
   function toggleDocumentacion() {
+    const esPre = modoRegistro === 'preinscripcion';
     const esAntiguo = Boolean(antiguoCheckbox?.checked);
-    if (documentacionSection) documentacionSection.classList.toggle('hidden', esAntiguo);
-    if (antiguoDocNotice) antiguoDocNotice.classList.toggle('hidden', !esAntiguo);
+    const mostrarDocs = !esPre && !esAntiguo;
+
+    if (documentacionSection) documentacionSection.classList.toggle('hidden', !mostrarDocs);
+    if (antiguoDocNotice) antiguoDocNotice.classList.toggle('hidden', esPre || !esAntiguo);
+    if (codigoPreWrapper) codigoPreWrapper.classList.toggle('hidden', esPre);
+
     requiredDocIds.forEach((id) => {
       const inp = document.getElementById(id);
-      if (inp) inp.required = !esAntiguo;
+      if (inp) inp.required = mostrarDocs;
     });
+
+    if (submitBtnEl) {
+      submitBtnEl.textContent = esPre
+        ? 'Guardar preinscripción (sin pago aún)'
+        : 'Confirmar inscripción y continuar a WhatsApp';
+    }
   }
 
+  function setModoRegistro(nuevoModo) {
+    modoRegistro = nuevoModo;
+    if (tabPreinscripcion && tabCompleta) {
+      const esPre = nuevoModo === 'preinscripcion';
+      tabPreinscripcion.classList.toggle('active', esPre);
+      tabPreinscripcion.setAttribute('aria-selected', String(esPre));
+      tabCompleta.classList.toggle('active', !esPre);
+      tabCompleta.setAttribute('aria-selected', String(!esPre));
+    }
+    toggleDocumentacion();
+  }
+
+  tabPreinscripcion?.addEventListener('click', () => setModoRegistro('preinscripcion'));
+  tabCompleta?.addEventListener('click', () => setModoRegistro('completa'));
   antiguoCheckbox?.addEventListener('change', toggleDocumentacion);
-  toggleDocumentacion();
+
+  if (urlParams.get('modo') === 'preinscripcion') {
+    setModoRegistro('preinscripcion');
+  } else {
+    toggleDocumentacion();
+  }
 
   const fileIds = ['docIdentidad', 'docFoto', 'docMembresia', 'docCartaPastoral', 'docNotasPrevias'];
   fileIds.forEach((id) => {
@@ -232,10 +269,12 @@ function initEnrollmentPage() {
       }
 
       const esEstudianteAntiguo = document.getElementById('esEstudianteAntiguo').checked;
+      const esPreinscripcion = modoRegistro === 'preinscripcion';
+      const codigoExistente = !esPreinscripcion && codigoPreInput ? codigoPreInput.value.trim() : '';
 
-      // Recolectar archivos adjuntos únicamente para estudiantes nuevos
+      // Recolectar archivos adjuntos únicamente en inscripción completa para estudiantes nuevos
       const archivos = [];
-      if (!esEstudianteAntiguo) {
+      if (!esPreinscripcion && !esEstudianteAntiguo) {
         const camposArchivo = [
           { id: 'docIdentidad', tipo: 'documento_identidad_150', requerido: true },
           { id: 'docFoto', tipo: 'foto_3x4', requerido: true },
@@ -276,9 +315,12 @@ function initEnrollmentPage() {
       };
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Guardando inscripción...';
+      submitBtn.textContent = esPreinscripcion ? 'Guardando preinscripción...' : 'Guardando inscripción...';
 
-      const resultado = await registrarInscripcion(payload, archivos);
+      const resultado = await registrarInscripcion(payload, archivos, {
+        esPreinscripcion,
+        codigoExistente,
+      });
 
       // Mostrar pantalla de éxito y enlace a WhatsApp
       const waLink = generarEnlaceWhatsApp({
@@ -294,17 +336,35 @@ function initEnrollmentPage() {
       const successSection = document.getElementById('enrollmentSuccessSection');
       successSection.classList.remove('hidden');
 
+      const successEyebrow = document.getElementById('successEyebrow');
+      const successPaymentBox = document.getElementById('successPaymentBox');
+      const successPreBox = document.getElementById('successPreBox');
+      const successPreCodeInline = document.getElementById('successPreCodeInline');
+
+      if (successEyebrow) {
+        successEyebrow.textContent = esPreinscripcion ? '¡Preinscripción Registrada!' : '¡Inscripción Registrada!';
+      }
+      if (successPaymentBox) successPaymentBox.classList.toggle('hidden', esPreinscripcion);
+      if (successPreBox) successPreBox.classList.toggle('hidden', !esPreinscripcion);
+      if (successPreCodeInline) successPreCodeInline.textContent = resultado.codigoInscripcion;
+
       document.getElementById('successCode').textContent = resultado.codigoInscripcion;
       const copyCodeBtn = document.getElementById('copySuccessCodeBtn');
       if (copyCodeBtn) copyCodeBtn.dataset.copy = resultado.codigoInscripcion;
       document.getElementById('successModeNote').textContent =
         resultado.modo === 'supabase'
-          ? 'Tu inscripción y documentos quedaron guardados en nuestra base de datos.'
+          ? (esPreinscripcion
+            ? 'Tus datos de preinscripción quedaron guardados. Te contactaremos pronto por WhatsApp.'
+            : 'Tu inscripción y documentos quedaron guardados en nuestra base de datos.')
           : 'Guardado en modo simulación local (conecta tus llaves de Supabase para almacenamiento en la nube).';
       document.getElementById('successAmount').textContent = formatCOP(calculo.totalAPagarAhora);
       document.getElementById('successNequi').textContent =
         `${APP_CONFIG.pagos.nequiDaviplata} (${APP_CONFIG.pagos.titularCuenta})`;
-      document.getElementById('whatsappBtn').href = waLink;
+      const whatsappBtn = document.getElementById('whatsappBtn');
+      whatsappBtn.href = waLink;
+      if (esPreinscripcion) {
+        whatsappBtn.textContent = `Opcional: escribir ahora por WhatsApp (${APP_CONFIG.pagos.whatsappVisible})`;
+      }
       document.getElementById('whatsappPreview').textContent = waTexto;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
@@ -312,7 +372,9 @@ function initEnrollmentPage() {
       errorBox.classList.remove('hidden');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Confirmar inscripción y continuar a WhatsApp';
+      submitBtn.textContent = modoRegistro === 'preinscripcion'
+        ? 'Guardar preinscripción (sin pago aún)'
+        : 'Confirmar inscripción y continuar a WhatsApp';
     }
   });
 }
