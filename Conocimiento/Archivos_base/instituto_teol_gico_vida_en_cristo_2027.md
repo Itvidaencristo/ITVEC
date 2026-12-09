@@ -86,7 +86,7 @@ Los requisitos para ser admitidos en el Instituto Teológico Vida en Cristo (ITV
 #### 1.4.2 Documentación
 
 La documentación requerida dentro del proceso de admisión (aplica únicamente para **estudiantes nuevos**; los estudiantes antiguos no requieren documentación) es la siguiente:
-* Documento de identidad al 150%.
+* Documento de identidad.
 * 1 foto 3x4.
 * Certificación de membresía de su Iglesia en la que se congrega.
 * Carta de recomendación de los pastores de su Iglesia.

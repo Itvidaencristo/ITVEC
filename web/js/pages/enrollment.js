@@ -276,7 +276,7 @@ function initEnrollmentPage() {
       const archivos = [];
       if (!esPreinscripcion && !esEstudianteAntiguo) {
         const camposArchivo = [
-          { id: 'docIdentidad', tipo: 'documento_identidad_150', requerido: true },
+          { id: 'docIdentidad', tipo: 'documento_identidad', requerido: true },
           { id: 'docFoto', tipo: 'foto_3x4', requerido: true },
           { id: 'docMembresia', tipo: 'certificado_membresia', requerido: true },
           { id: 'docCartaPastoral', tipo: 'carta_recomendacion_pastoral', requerido: true },

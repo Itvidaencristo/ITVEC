@@ -41,3 +41,4 @@
    - Se añadió la pestaña **"Preinscripción rápida"** en `web/inscripcion.html` para registrar datos básicos (`estado_pago = 'preinscrito'`) sin documentos ni pago inmediato, y la opción de **"Inscripción completa / Subir documentos y pagar"** ingresando el código de preinscripción.
    - Se creó `supabase/03_preinscripcion_y_admin.sql` con el estado `'preinscrito'`, la función segura `completar_preinscripcion(...)` y permisos RLS para el administrador autenticado.
    - Se creó `web/admin.html` y `web/js/pages/admin.js` (protegidos con Supabase Auth) para consultar registros, abrir WhatsApp directo con cada preinscrito y descargar la base de datos en **Excel (`.csv` UTF-8 BOM)**.
+   - Se eliminó el requisito de "al 150%" en el documento de identidad tanto en el archivo base como en la página web y el formulario.
