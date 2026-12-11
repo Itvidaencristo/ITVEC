@@ -4,7 +4,7 @@ import { formatCOP } from './calculator.js';
 /**
  * Construye el mensaje prellenado y la URL oficial de WhatsApp (wa.me).
  */
-export function generarMensajeWhatsApp({ codigoInscripcion, payload }) {
+export function generarMensajeWhatsApp({ codigoInscripcion, payload, esPreinscripcion = false }) {
   const { calculo } = payload;
   const tipoTexto = calculo.esFamiliar
     ? `Grupo Familiar (${calculo.personas} personas)`
@@ -12,6 +12,22 @@ export function generarMensajeWhatsApp({ codigoInscripcion, payload }) {
 
   const valorPagoHoy = formatCOP(calculo.totalAPagarAhora);
   const valorTotalSemestre = formatCOP(calculo.totalSemestre);
+
+  if (esPreinscripcion) {
+    const lineasPre = [
+      `Hola, acabo de realizar mi *preinscripción* al *${APP_CONFIG.instituto.nombre}* (${APP_CONFIG.instituto.cohorteActiva.nombreSemestre}).`,
+      '',
+      `*Código de preinscripción:* ${codigoInscripcion}`,
+      `*Nombre:* ${payload.nombreCompleto}`,
+      `*Documento:* ${payload.documentoIdentidad}`,
+      `*Iglesia:* ${payload.iglesiaCongregacion}`,
+      `*Tipo estimado:* ${tipoTexto}`,
+      `*Modalidad estimada:* ${calculo.etiquetaModalidad}`,
+      '',
+      'Quedo atento(a) para recibir orientación y completar mi matrícula.',
+    ];
+    return lineasPre.join('\n');
+  }
 
   const lineas = [
     `Hola, acabo de realizar mi inscripción al *${APP_CONFIG.instituto.nombre}* (${APP_CONFIG.instituto.cohorteActiva.nombreSemestre}).`,

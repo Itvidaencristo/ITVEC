@@ -1,8 +1,18 @@
+import { APP_CONFIG } from '../config.js';
 import { formatCOP } from '../services/calculator.js';
 import { getSupabaseClient } from '../services/supabase-service.js';
 
 let todasLasFilas = [];
 let filtroActual = 'todos';
+
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
 function normalizarTelefonoCO(tel) {
   const digits = String(tel || '').replace(/\D/g, '');
@@ -18,7 +28,11 @@ function crearEnlaceWhatsAppAdmin(row) {
 }
 
 function escaparCsv(val) {
-  const s = String(val ?? '').replace(/\r?\n/g, ' ');
+  let s = String(val ?? '').replace(/\r?\n/g, ' ');
+  // Neutralizar inyección de fórmulas en Excel (=, +, -, @, tab)
+  if (/^[=+\-@\t]/.test(s)) {
+    s = `'${s}`;
+  }
   return `"${s.replace(/"/g, '""')}"`;
 }
 
@@ -99,18 +113,18 @@ function renderTabla(client) {
       const estados = ['preinscrito', 'pendiente_whatsapp', 'comprobante_enviado', 'verificado', 'rechazado'];
       return `
         <tr>
-          <td><strong>${r.codigo_inscripcion}</strong><br><span style="font-size:0.78rem; color:var(--color-text-muted);">${tipoLabel}</span></td>
-          <td>${r.nombre_completo}<br><span style="font-size:0.78rem; color:var(--color-text-muted);">${r.documento_identidad}</span></td>
-          <td>${r.telefono_whatsapp}</td>
-          <td>${r.correo}<br><span style="font-size:0.78rem; color:var(--color-text-muted);">${r.iglesia_congregacion}</span></td>
-          <td>${r.tipo_inscripcion}<br><strong>${formatCOP(r.valor_total)}</strong></td>
+          <td><strong>${escapeHtml(r.codigo_inscripcion)}</strong><br><span style="font-size:0.78rem; color:var(--color-text-muted);">${tipoLabel}</span></td>
+          <td>${escapeHtml(r.nombre_completo)}<br><span style="font-size:0.78rem; color:var(--color-text-muted);">${escapeHtml(r.documento_identidad)}</span></td>
+          <td>${escapeHtml(r.telefono_whatsapp)}</td>
+          <td>${escapeHtml(r.correo)}<br><span style="font-size:0.78rem; color:var(--color-text-muted);">${escapeHtml(r.iglesia_congregacion)}</span></td>
+          <td>${escapeHtml(r.tipo_inscripcion)}<br><strong>${escapeHtml(formatCOP(r.valor_total))}</strong></td>
           <td>
-            <select class="estado-select" data-id="${r.id}" style="padding:0.35rem; border:1px solid var(--color-border); border-radius:var(--radius-sm);">
+            <select class="estado-select" aria-label="Estado de ${escapeHtml(r.codigo_inscripcion)}" data-id="${escapeHtml(r.id)}" data-prev="${escapeHtml(r.estado_pago)}" style="padding:0.35rem; border:1px solid var(--color-border); border-radius:var(--radius-sm);">
               ${estados.map((est) => `<option value="${est}" ${r.estado_pago === est ? 'selected' : ''}>${est}</option>`).join('')}
             </select>
           </td>
           <td>
-            <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+            <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp</a>
           </td>
         </tr>
       `;
@@ -120,14 +134,19 @@ function renderTabla(client) {
   tbody.querySelectorAll('.estado-select').forEach((sel) => {
     sel.addEventListener('change', async () => {
       const id = sel.dataset.id;
+      const previo = sel.dataset.prev;
       const nuevoEstado = sel.value;
+      sel.disabled = true;
       const { error } = await client
         .from('inscripciones')
         .update({ estado_pago: nuevoEstado })
         .eq('id', id);
+      sel.disabled = false;
       if (error) {
+        sel.value = previo;
         alert(`Error actualizando estado: ${error.message}`);
       } else {
+        sel.dataset.prev = nuevoEstado;
         const item = todasLasFilas.find((x) => x.id === id);
         if (item) item.estado_pago = nuevoEstado;
       }
@@ -161,6 +180,7 @@ async function initAdmin() {
   const loginError = document.getElementById('loginError');
 
   if (!client) {
+    loginForm.addEventListener('submit', (e) => e.preventDefault());
     loginError.textContent = 'Supabase no está configurado en config.js.';
     loginError.classList.remove('hidden');
     return;
@@ -180,15 +200,27 @@ async function initAdmin() {
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.classList.add('hidden');
+    const loginBtn = document.getElementById('loginBtn');
     const email = document.getElementById('adminEmail').value.trim();
     const password = document.getElementById('adminPassword').value;
-    const { error } = await client.auth.signInWithPassword({ email, password });
-    if (error) {
-      loginError.textContent = `Error de acceso: ${error.message}`;
-      loginError.classList.remove('hidden');
-      return;
+    if (loginBtn) {
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Iniciando sesión...';
     }
-    await mostrarSiAutenticado();
+    try {
+      const { error } = await client.auth.signInWithPassword({ email, password });
+      if (error) {
+        loginError.textContent = `Error de acceso: ${error.message}`;
+        loginError.classList.remove('hidden');
+        return;
+      }
+      await mostrarSiAutenticado();
+    } finally {
+      if (loginBtn) {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Iniciar sesión';
+      }
+    }
   });
 
   logoutBtn.addEventListener('click', async () => {
@@ -226,6 +258,21 @@ async function initAdmin() {
 
     const errBox = document.getElementById('adminError');
     errBox.classList.add('hidden');
+
+    // 1. Limpiar primero archivos físicos en Storage para no dejar huérfanos
+    const { data: docsData } = await client
+      .from('documentos_inscripcion')
+      .select('storage_path');
+
+    if (docsData && docsData.length > 0) {
+      const paths = docsData.map((d) => d.storage_path).filter(Boolean);
+      const bucket = APP_CONFIG.supabase.bucketDocumentos;
+      for (let i = 0; i < paths.length; i += 100) {
+        await client.storage.from(bucket).remove(paths.slice(i, i + 100));
+      }
+    }
+
+    // 2. Eliminar filas de inscripciones (en cascada borra integrantes_grupo y documentos_inscripcion)
     const { error } = await client
       .from('inscripciones')
       .delete()

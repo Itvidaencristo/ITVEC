@@ -59,7 +59,10 @@
         <form id="enrollmentForm" class="card">
           <div id="codigoPreinscripcionWrapper" class="form-group" style="margin-bottom: 1.25rem;">
             <label for="codigoPreinscripcion">¿Ya te preinscribiste antes? Ingresa tu código (opcional)</label>
-            <input id="codigoPreinscripcion" type="text" placeholder="Ej. ITVEC-2027-A1B2 (déjalo vacío si es tu primer registro)" />
+            <input id="codigoPreinscripcion" type="text" placeholder="Ej. ITVEC-2027-XXXXXXXX (déjalo vacío si es tu primer registro)" />
+            <small style="color: var(--color-text-muted); font-size: 0.8rem;">
+              Si ingresas tu código previo, actualizaremos tu modalidad de pago y adjuntaremos tus documentos sobre esa preinscripción.
+            </small>
           </div>
 
           <h2 class="form-section-title">1. Datos del Estudiante Titular</h2>
@@ -224,8 +227,12 @@
             <strong id="resumenTotalSemestre">$192.000</strong>
           </div>
           <div class="summary-total">
-            <span>A pagar ahora</span>
+            <span id="resumenPagarAhoraLabel">A pagar ahora</span>
             <span id="resumenPagarAhora">$192.000</span>
+          </div>
+
+          <div id="deadlineWarning" class="alert-box warning hidden" style="margin-top: 1rem; font-size: 0.84rem;">
+            <strong>Nota de plazo:</strong> La fecha límite de matrículas con descuento (10 de febrero de 2027) ha vencido. Verifica el valor vigente y mora aplicable con secretaría por WhatsApp.
           </div>
 
           <div class="alert-box info" style="margin-top: 1.25rem; font-size: 0.86rem;">

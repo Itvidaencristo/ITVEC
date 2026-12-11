@@ -8,6 +8,8 @@
  * - Grupo familiar (2+ personas) Modalidad 2 (4 cuotas feb-may 2027): 20% dto -> $48.000/mes/persona ($192.000 total)
  */
 
+import { APP_CONFIG } from '../config.js';
+
 export function formatCOP(valor) {
   return new Intl.NumberFormat('es-CO', {
     style: 'currency',
@@ -17,9 +19,17 @@ export function formatCOP(valor) {
 }
 
 export function calcularCostosMatricula({ tipoInscripcion, modalidadPago, cantidadPersonas }) {
-  const personas = tipoInscripcion === 'grupo_familiar' ? Math.max(2, Number(cantidadPersonas) || 2) : 1;
+  const rawPersonas = Number(cantidadPersonas) || 2;
+  const personas = tipoInscripcion === 'grupo_familiar'
+    ? Math.min(15, Math.max(2, Math.floor(rawPersonas)))
+    : 1;
   const esFamiliar = tipoInscripcion === 'grupo_familiar';
   const esPagoUnico = modalidadPago === 'pago_unico';
+
+  // Verificar si ya pasó la fecha límite de matrícula con descuento (cierreMatriculas)
+  const cierreIso = APP_CONFIG?.instituto?.cohorteActiva?.cierreMatriculas || '2027-02-10';
+  const hoyIso = new Date().toISOString().slice(0, 10);
+  const fueraDePlazo = hoyIso > cierreIso;
 
   let descuentoPorcentaje = 0;
   let valorSemestrePorPersona = 240000;
@@ -58,6 +68,7 @@ export function calcularCostosMatricula({ tipoInscripcion, modalidadPago, cantid
     valorCuotaMensualPorPersona,
     totalSemestre,
     totalAPagarAhora,
+    fueraDePlazo,
     etiquetaModalidad: esPagoUnico
       ? 'Modalidad 1: Pago único (hasta 10 de febrero de 2027)'
       : 'Modalidad 2: 4 cuotas mensuales (febrero a mayo de 2027)',

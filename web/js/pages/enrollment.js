@@ -126,6 +126,11 @@ function initEnrollmentPage() {
         ? 'Guardar preinscripción (sin pago aún)'
         : 'Confirmar inscripción y continuar a WhatsApp';
     }
+
+    const pagarLabel = document.getElementById('resumenPagarAhoraLabel');
+    if (pagarLabel) {
+      pagarLabel.textContent = esPre ? 'Valor estimado (sin pago hoy)' : 'A pagar ahora';
+    }
   }
 
   function setModoRegistro(nuevoModo) {
@@ -174,7 +179,11 @@ function initEnrollmentPage() {
       if (inp.id) valoresPrevios[inp.id] = inp.value;
     });
 
-    const totalPersonas = Math.max(2, Number(cantidadInput.value) || 2);
+    const parsed = Number(cantidadInput.value);
+    if (!Number.isFinite(parsed) || parsed < 2) {
+      return;
+    }
+    const totalPersonas = Math.min(15, Math.max(2, Math.floor(parsed)));
     const adicionales = totalPersonas - 1;
 
     let html = `<h3 class="form-section-title" style="margin-top: 1.5rem;">Integrantes adicionales del grupo familiar (${adicionales})</h3>`;
@@ -226,6 +235,10 @@ function initEnrollmentPage() {
     resumenUnitario.textContent = formatCOP(calculo.valorSemestrePorPersona);
     resumenTotalSemestre.textContent = formatCOP(calculo.totalSemestre);
     resumenPagarAhora.textContent = formatCOP(calculo.totalAPagarAhora);
+    const deadlineWarning = document.getElementById('deadlineWarning');
+    if (deadlineWarning) {
+      deadlineWarning.classList.toggle('hidden', !calculo.fueraDePlazo);
+    }
   }
 
   tipoSelect.addEventListener('change', () => {
@@ -235,6 +248,15 @@ function initEnrollmentPage() {
 
   modalidadSelect.addEventListener('change', updateSummary);
   cantidadInput.addEventListener('input', () => {
+    const val = Number(cantidadInput.value);
+    if (cantidadInput.value !== '' && val >= 2 && val <= 15) {
+      renderIntegrantesFields();
+      updateSummary();
+    }
+  });
+  cantidadInput.addEventListener('change', () => {
+    const clamped = Math.min(15, Math.max(2, Math.floor(Number(cantidadInput.value) || 2)));
+    cantidadInput.value = String(clamped);
     renderIntegrantesFields();
     updateSummary();
   });
@@ -259,11 +281,18 @@ function initEnrollmentPage() {
       const integrantes = [];
       if (calculo.esFamiliar) {
         for (let i = 1; i < calculo.personas; i += 1) {
+          const mNombre = document.getElementById(`member_nombre_${i}`)?.value.trim() || '';
+          const mDoc = document.getElementById(`member_doc_${i}`)?.value.trim() || '';
+          const mCorreo = document.getElementById(`member_correo_${i}`)?.value.trim() || '';
+          const mTel = document.getElementById(`member_tel_${i}`)?.value.trim() || '';
+          if (!mNombre || !mDoc || !mCorreo) {
+            throw new Error(`Completa nombre, documento y correo del Integrante #${i + 1}.`);
+          }
           integrantes.push({
-            nombreCompleto: document.getElementById(`member_nombre_${i}`).value.trim(),
-            documentoIdentidad: document.getElementById(`member_doc_${i}`).value.trim(),
-            correo: document.getElementById(`member_correo_${i}`).value.trim(),
-            telefono: document.getElementById(`member_tel_${i}`).value.trim(),
+            nombreCompleto: mNombre,
+            documentoIdentidad: mDoc,
+            correo: mCorreo,
+            telefono: mTel,
           });
         }
       }
@@ -298,14 +327,24 @@ function initEnrollmentPage() {
         }
       }
 
+      const nombreCompleto = document.getElementById('nombreCompleto').value.trim();
+      const documentoIdentidad = document.getElementById('documentoIdentidad').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const telefonoWhatsapp = document.getElementById('telefonoWhatsapp').value.trim();
+      const iglesiaCongregacion = document.getElementById('iglesiaCongregacion').value.trim();
+
+      if (!nombreCompleto || !documentoIdentidad || !correo || !telefonoWhatsapp || !iglesiaCongregacion) {
+        throw new Error('Por favor completa todos los campos obligatorios sin dejar solo espacios en blanco.');
+      }
+
       const payload = {
         esEstudianteAntiguo,
-        nombreCompleto: document.getElementById('nombreCompleto').value.trim(),
-        documentoIdentidad: document.getElementById('documentoIdentidad').value.trim(),
+        nombreCompleto,
+        documentoIdentidad,
         edad: document.getElementById('edad').value,
-        correo: document.getElementById('correo').value.trim(),
-        telefonoWhatsapp: document.getElementById('telefonoWhatsapp').value.trim(),
-        iglesiaCongregacion: document.getElementById('iglesiaCongregacion').value.trim(),
+        correo,
+        telefonoWhatsapp,
+        iglesiaCongregacion,
         tieneAccesoInternet: document.getElementById('tieneAccesoInternet').checked,
         aceptaRequisitos: document.getElementById('aceptaRequisitos').checked,
         tipoInscripcion: tipoSelect.value,
@@ -326,10 +365,12 @@ function initEnrollmentPage() {
       const waLink = generarEnlaceWhatsApp({
         codigoInscripcion: resultado.codigoInscripcion,
         payload,
+        esPreinscripcion,
       });
       const waTexto = generarMensajeWhatsApp({
         codigoInscripcion: resultado.codigoInscripcion,
         payload,
+        esPreinscripcion,
       });
 
       document.getElementById('enrollmentFormSection').classList.add('hidden');

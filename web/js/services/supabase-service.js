@@ -18,7 +18,7 @@ export function isSupabaseConfigured() {
 export async function getSupabaseClient() {
   if (!isSupabaseConfigured()) return null;
   if (!supabaseClientPromise) {
-    supabaseClientPromise = import('https://esm.sh/@supabase/supabase-js@2').then(
+    supabaseClientPromise = import('https://esm.sh/@supabase/supabase-js@2.49.1').then(
       ({ createClient }) => createClient(APP_CONFIG.supabase.url, APP_CONFIG.supabase.anonKey)
     );
   }
@@ -26,8 +26,27 @@ export async function getSupabaseClient() {
 }
 
 export function generarCodigoInscripcion() {
-  const random = Math.random().toString(36).substring(2, 6).toUpperCase();
-  return `ITVEC-2027-${random}`;
+  const alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let sufijo = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    sufijo += alfabeto[bytes[i] % alfabeto.length];
+  }
+  return `ITVEC-2027-${sufijo}`;
+}
+
+function inferirContentType(file) {
+  if (file.type) return file.type;
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  const mapa = {
+    pdf: 'application/pdf',
+    jpg: 'image/jpeg',
+    jpeg: 'image/jpeg',
+    png: 'image/png',
+    webp: 'image/webp',
+  };
+  return mapa[ext] || 'application/octet-stream';
 }
 
 function sanitizarNombreArchivo(nombre) {
@@ -83,7 +102,14 @@ export async function registrarInscripcion(payload, archivos, opciones = {}) {
       createdAt: new Date().toISOString(),
     };
     const existentes = JSON.parse(localStorage.getItem('itvec_inscripciones_demo') || '[]');
-    existentes.push(simulacion);
+    const idx = codigoExistente
+      ? existentes.findIndex((x) => (x.registroPrincipal?.codigo_inscripcion || '').toUpperCase() === codigoExistente)
+      : -1;
+    if (idx >= 0) {
+      existentes[idx] = simulacion;
+    } else {
+      existentes.push(simulacion);
+    }
     localStorage.setItem('itvec_inscripciones_demo', JSON.stringify(existentes));
     return { ok: true, modo: 'local', codigoInscripcion, inscripcionId, esPreinscripcion };
   }
@@ -137,16 +163,16 @@ export async function registrarInscripcion(payload, archivos, opciones = {}) {
   const registrosDocs = [];
 
   for (const item of archivos) {
-    const ext = item.file.name.split('.').pop() || 'bin';
     const nombreSeguro = sanitizarNombreArchivo(item.file.name);
     const storagePath = `${codigoInscripcion}/${item.tipo}_${Date.now()}_${nombreSeguro}`;
+    const mimeType = inferirContentType(item.file);
 
     const { error: errUpload } = await client.storage
       .from(bucket)
       .upload(storagePath, item.file, {
         cacheControl: '3600',
         upsert: false,
-        contentType: item.file.type || `application/${ext}`,
+        contentType: mimeType,
       });
 
     if (errUpload) {
@@ -158,7 +184,7 @@ export async function registrarInscripcion(payload, archivos, opciones = {}) {
       tipo_documento: item.tipo,
       storage_path: storagePath,
       nombre_archivo: item.file.name,
-      mime_type: item.file.type || null,
+      mime_type: mimeType,
       tamano_bytes: item.file.size,
     });
   }
