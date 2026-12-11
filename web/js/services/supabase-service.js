@@ -79,6 +79,7 @@ export async function registrarInscripcion(payload, archivos, opciones = {}) {
     nombre_completo: payload.nombreCompleto,
     documento_identidad: payload.documentoIdentidad,
     edad: Number(payload.edad),
+    acudiente_info: payload.acudienteInfo || null,
     correo: payload.correo,
     telefono_whatsapp: payload.telefonoWhatsapp,
     iglesia_congregacion: payload.iglesiaCongregacion,

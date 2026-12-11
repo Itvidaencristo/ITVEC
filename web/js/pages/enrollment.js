@@ -155,6 +155,25 @@ function initEnrollmentPage() {
     toggleDocumentacion();
   }
 
+  const edadInput = document.getElementById('edad');
+  const acudienteSection = document.getElementById('acudienteSection');
+  const acudienteNombreInput = document.getElementById('acudienteNombre');
+  const acudienteContactoInput = document.getElementById('acudienteContacto');
+  const acudienteAutorizaInput = document.getElementById('acudienteAutoriza');
+
+  function toggleAcudiente() {
+    const edadVal = Number(edadInput?.value);
+    const esMenor = Number.isFinite(edadVal) && edadVal >= 16 && edadVal < 18;
+    if (acudienteSection) acudienteSection.classList.toggle('hidden', !esMenor);
+    if (acudienteNombreInput) acudienteNombreInput.required = esMenor;
+    if (acudienteContactoInput) acudienteContactoInput.required = esMenor;
+    if (acudienteAutorizaInput) acudienteAutorizaInput.required = esMenor;
+  }
+
+  edadInput?.addEventListener('input', toggleAcudiente);
+  edadInput?.addEventListener('change', toggleAcudiente);
+  toggleAcudiente();
+
   const fileIds = ['docIdentidad', 'docFoto', 'docMembresia', 'docCartaPastoral', 'docNotasPrevias'];
   fileIds.forEach((id) => {
     const input = document.getElementById(id);
@@ -337,11 +356,24 @@ function initEnrollmentPage() {
         throw new Error('Por favor completa todos los campos obligatorios sin dejar solo espacios en blanco.');
       }
 
+      const edadNum = Number(document.getElementById('edad').value);
+      let acudienteInfo = null;
+      if (edadNum >= 16 && edadNum < 18) {
+        const acNombre = acudienteNombreInput?.value.trim() || '';
+        const acContacto = acudienteContactoInput?.value.trim() || '';
+        const acAutoriza = Boolean(acudienteAutorizaInput?.checked);
+        if (!acNombre || !acContacto || !acAutoriza) {
+          throw new Error('Para aspirantes de 16 o 17 años es obligatoria la información y autorización del acudiente (Ley 1581 de 2012).');
+        }
+        acudienteInfo = `${acNombre} (${acContacto})`;
+      }
+
       const payload = {
         esEstudianteAntiguo,
         nombreCompleto,
         documentoIdentidad,
-        edad: document.getElementById('edad').value,
+        edad: edadNum,
+        acudienteInfo,
         correo,
         telefonoWhatsapp,
         iglesiaCongregacion,

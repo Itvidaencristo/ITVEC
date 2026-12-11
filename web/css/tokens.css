@@ -9,6 +9,7 @@
   --color-primary-dark: #112440;
   --color-primary-light: #2b4f82;
   --color-accent: #c59b27;        /* Dorado / luz */
+  --color-accent-text: #8a6808;   /* Dorado oscuro accesible (WCAG AA sobre blanco) */
   --color-accent-soft: #fdf7e6;
 
   /* Neutrales */

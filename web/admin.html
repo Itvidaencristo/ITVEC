@@ -12,8 +12,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/tokens.css?v=7" />
-  <link rel="stylesheet" href="./css/styles.css?v=7" />
+  <link rel="stylesheet" href="./css/tokens.css?v=8" />
+  <link rel="stylesheet" href="./css/styles.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -48,7 +48,7 @@
             <label for="adminPassword">Contraseña *</label>
             <input id="adminPassword" type="password" required />
           </div>
-          <div id="loginError" class="alert-box warning hidden" style="margin-bottom: 1rem;"></div>
+          <div id="loginError" class="alert-box warning hidden" role="alert" aria-live="polite" style="margin-bottom: 1rem;"></div>
           <button id="loginBtn" type="submit" class="btn btn-primary" style="width: 100%;">
             Iniciar sesión
           </button>
@@ -82,7 +82,7 @@
           <button type="button" class="tab-btn" data-filter="rechazado">Rechazados</button>
         </div>
 
-        <div id="adminError" class="alert-box warning hidden" style="margin-bottom: 1rem;"></div>
+        <div id="adminError" class="alert-box warning hidden" role="alert" aria-live="polite" style="margin-bottom: 1rem;"></div>
 
         <div class="pensum-table-wrap">
           <table class="pensum-table">

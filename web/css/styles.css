@@ -55,6 +55,23 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -79,7 +96,24 @@ summary:focus-visible {
   min-height: 70px;
 }
 
-.site-header .container {
+.site-header .skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.container {
   max-width: 1240px;
 }
 
@@ -215,6 +249,18 @@ a.btn-primary:hover,
   background: var(--color-surface-alt);
 }
 
+.btn-outline-light {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
 .btn-whatsapp {
   background: var(--color-whatsapp);
   color: #052e16;
@@ -328,7 +374,7 @@ a.btn-primary:hover,
 }
 
 .section-eyebrow {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -842,6 +888,7 @@ table.pensum-table th {
     flex-direction: column;
     padding: 1rem 1.25rem 1.5rem;
     border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
     align-items: flex-start;
   }
 
@@ -854,5 +901,24 @@ table.pensum-table th {
   .grid-2,
   .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .brand {
+    flex-shrink: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .section-subtitle,
+  .card p,
+  .hero p:not(.hero-quote),
+  .faq-item p,
+  .alert-box {
+    text-align: left;
   }
 }

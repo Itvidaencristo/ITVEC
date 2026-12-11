@@ -17,6 +17,21 @@ function initNavToggle() {
       toggle.setAttribute('aria-expanded', 'false');
     });
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && links.classList.contains('open')) {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (links.classList.contains('open') && !e.target.closest('.site-header')) {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
 }
 
 function renderDocentes() {

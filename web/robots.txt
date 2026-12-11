@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ITVEC/admin.html
+Disallow: /admin.html
+
+Sitemap: https://itvidaencristo.github.io/ITVEC/sitemap.xml

@@ -9,6 +9,13 @@
     content="Formulario oficial de inscripción al Sexto Semestre 2027 del Instituto Teológico Vida en Cristo (ITVEC)."
   />
   <meta name="theme-color" content="#1b365d" />
+  <link rel="canonical" href="https://itvidaencristo.github.io/ITVEC/inscripcion.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:url" content="https://itvidaencristo.github.io/ITVEC/inscripcion.html" />
+  <meta property="og:title" content="Inscripción Sexto Semestre 2027 — ITVEC" />
+  <meta property="og:description" content="Realiza tu preinscripción o inscripción completa al Sexto Semestre 2027 del Instituto Teológico Vida en Cristo." />
+  <meta property="og:image" content="https://itvidaencristo.github.io/ITVEC/assets/logo-itvec.jpg" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,10 +23,11 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/tokens.css?v=7" />
-  <link rel="stylesheet" href="./css/styles.css?v=7" />
+  <link rel="stylesheet" href="./css/tokens.css?v=8" />
+  <link rel="stylesheet" href="./css/styles.css?v=8" />
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
   <header class="site-header">
     <div class="container nav-bar">
       <a href="./index.html" class="brand">
@@ -30,7 +38,7 @@
     </div>
   </header>
 
-  <main class="section">
+  <main id="mainContent" class="section">
     <div class="container">
       <div class="section-header">
         <div class="section-eyebrow">Admisiones 2027 · Cohorte Sexto Semestre</div>
@@ -101,6 +109,28 @@
             <div class="form-group">
               <label for="iglesiaCongregacion">Iglesia donde te congregas *</label>
               <input id="iglesiaCongregacion" type="text" required placeholder="Iglesia Cristiana Vida en Cristo" />
+            </div>
+          </div>
+
+          <div id="acudienteSection" class="member-box hidden" style="margin-top: 1rem;">
+            <strong style="display: block; margin-bottom: 0.5rem; color: var(--color-primary);">
+              Autorización de Acudiente (Menores de 18 años — Art. 7 Ley 1581 de 2012)
+            </strong>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="acudienteNombre">Nombre completo del padre, madre o acudiente *</label>
+                <input id="acudienteNombre" type="text" placeholder="Nombre del representante legal" />
+              </div>
+              <div class="form-group">
+                <label for="acudienteContacto">Documento y teléfono del acudiente *</label>
+                <input id="acudienteContacto" type="text" placeholder="Ej. CC 12345678 · Tel 3001234567" />
+              </div>
+            </div>
+            <div class="checkbox-row" style="margin-bottom: 0;">
+              <input id="acudienteAutoriza" type="checkbox" />
+              <label for="acudienteAutoriza">
+                Como padre, madre o acudiente, autorizo la inscripción y el tratamiento de datos del menor para fines académicos del ITVEC.
+              </label>
             </div>
           </div>
 
@@ -188,9 +218,16 @@
           </div>
 
           <div class="checkbox-row">
+            <input id="aceptaCondicionesEconomicas" type="checkbox" required />
+            <label for="aceptaCondicionesEconomicas">
+              Conozco y acepto las condiciones económicas vigentes (plazos de matrícula, mora de $5.000/día fuera de plazo, recuperación de clase $20.000, habilitación $24.000 y ajuste anual según IPC).
+            </label>
+          </div>
+
+          <div class="checkbox-row">
             <input id="aceptaDatos" type="checkbox" required />
             <label for="aceptaDatos">
-              Autorizo al Instituto Teológico Vida en Cristo (ITVEC) el tratamiento de mis datos personales y documentos adjuntos únicamente para fines académicos y de admisión (Ley 1581 de 2012).
+              Autorizo al Instituto Teológico Vida en Cristo (ITVEC) el tratamiento de mis datos personales y documentos adjuntos únicamente para fines académicos y de admisión, conforme a la <a href="./privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos (Ley 1581 de 2012)</a>.
             </label>
           </div>
 
@@ -224,11 +261,11 @@
           </div>
           <div class="summary-row">
             <span>Total semestre</span>
-            <strong id="resumenTotalSemestre">$192.000</strong>
+            <strong id="resumenTotalSemestre" aria-live="polite">$192.000</strong>
           </div>
           <div class="summary-total">
             <span id="resumenPagarAhoraLabel">A pagar ahora</span>
-            <span id="resumenPagarAhora">$192.000</span>
+            <span id="resumenPagarAhora" aria-live="polite">$192.000</span>
           </div>
 
           <div id="deadlineWarning" class="alert-box warning hidden" style="margin-top: 1rem; font-size: 0.84rem;">
