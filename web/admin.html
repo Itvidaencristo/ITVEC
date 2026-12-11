@@ -12,8 +12,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/tokens.css?v=8" />
-  <link rel="stylesheet" href="./css/styles.css?v=8" />
+  <link rel="stylesheet" href="./css/tokens.css?v=9" />
+  <link rel="stylesheet" href="./css/styles.css?v=9" />
 </head>
 <body>
   <header class="site-header">
@@ -73,6 +73,38 @@
           </div>
         </div>
 
+        <div class="kpi-grid" id="adminKpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total registros</div>
+            <div class="kpi-value" id="kpiTotal">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Preinscritos</div>
+            <div class="kpi-value" id="kpiPre">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pendientes pago</div>
+            <div class="kpi-value" id="kpiPend">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Verificados</div>
+            <div class="kpi-value" id="kpiVerif">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recaudo verificado</div>
+            <div class="kpi-value" id="kpiRecaudo">$0</div>
+          </div>
+        </div>
+
+        <div class="admin-search-bar">
+          <input
+            id="adminSearchInput"
+            type="search"
+            placeholder="Buscar por código, nombre, cédula, WhatsApp, correo o iglesia..."
+            aria-label="Buscar inscripciones"
+          />
+        </div>
+
         <div class="tabs" id="estadoFilterTabs" style="margin-bottom: 1.25rem;">
           <button type="button" class="tab-btn active" data-filter="todos">Todos</button>
           <button type="button" class="tab-btn" data-filter="preinscrito">Preinscritos</button>
@@ -94,7 +126,7 @@
                 <th>Correo / Iglesia</th>
                 <th>Tipo / Valor</th>
                 <th>Estado</th>
-                <th>Contactar</th>
+                <th>Acciones</th>
               </tr>
             </thead>
             <tbody id="adminTableBody"></tbody>
@@ -103,6 +135,47 @@
       </section>
     </div>
   </main>
+
+  <!-- Modal de Detalle de Inscripción -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="section-eyebrow" style="margin-bottom: 0.15rem;">Detalle del Registro</div>
+          <h2 id="detailModalTitle" style="font-size: 1.3rem; color: var(--color-primary);"></h2>
+        </div>
+        <button id="closeDetailModalBtn" type="button" class="btn btn-outline btn-sm">Cerrar ✕</button>
+      </div>
+
+      <div id="detailInfoGrid" style="display: grid; gap: 0.45rem; font-size: 0.92rem; margin-bottom: 1.25rem;"></div>
+
+      <div id="detailFamilySection" class="hidden" style="margin-bottom: 1.25rem;">
+        <h3 style="font-size: 1rem; color: var(--color-primary); margin-bottom: 0.5rem;">Integrantes del Grupo Familiar</h3>
+        <div id="detailFamilyList" style="display: grid; gap: 0.5rem;"></div>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h3 style="font-size: 1rem; color: var(--color-primary); margin-bottom: 0.5rem;">Documentos Adjuntos</h3>
+        <div id="detailDocsList" style="display: grid; gap: 0.5rem;"></div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 1.25rem;">
+        <label for="detailAdminNotes">Notas internas de secretaría (notas_admin)</label>
+        <textarea id="detailAdminNotes" rows="3" placeholder="Ej. Comprobante verificado en Nequi el 3 de feb..."></textarea>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.5rem;">
+          <button id="saveNotesBtn" type="button" class="btn btn-primary btn-sm">Guardar nota</button>
+          <span id="saveNotesStatus" style="font-size: 0.85rem; color: var(--color-success); align-self: center;"></span>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--color-border); padding-top: 1rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+        <a id="detailWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">Abrir WhatsApp</a>
+        <button id="deleteSingleBtn" type="button" class="btn btn-outline btn-sm" style="border-color: var(--color-error); color: var(--color-error);">
+          Eliminar este registro
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="./js/pages/admin.js"></script>
 </body>

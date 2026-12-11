@@ -23,8 +23,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/tokens.css?v=8" />
-  <link rel="stylesheet" href="./css/styles.css?v=8" />
+  <link rel="stylesheet" href="./css/tokens.css?v=9" />
+  <link rel="stylesheet" href="./css/styles.css?v=9" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link">Saltar al contenido principal</a>
@@ -305,18 +305,38 @@
           Cuando decidas formalizar tu matrícula, vuelve a esta página con tu código <strong id="successPreCodeInline"></strong>, elige <strong>"Inscripción completa / Subir documentos y pagar"</strong> y adjunta tus documentos o comprobante.
         </div>
 
+        <div id="receiptSummary" class="member-box" style="margin-bottom: 1.25rem; font-size: 0.9rem;">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+            <img src="./assets/logo-itvec.jpg" alt="Logo ITVEC" width="40" height="40" style="border-radius: 6px;" />
+            <div>
+              <strong>Constancia de Registro — Instituto Teológico Vida en Cristo</strong><br />
+              <span style="font-size: 0.8rem; color: var(--color-text-muted);">Sexto Semestre 2027 · Fecha: <span id="receiptDate"></span></span>
+            </div>
+          </div>
+          <div style="display: grid; gap: 0.3rem;">
+            <div><strong>Estudiante:</strong> <span id="receiptName"></span></div>
+            <div><strong>Documento:</strong> <span id="receiptDoc"></span></div>
+            <div><strong>Iglesia:</strong> <span id="receiptChurch"></span></div>
+            <div><strong>Modalidad:</strong> <span id="receiptModality"></span></div>
+          </div>
+        </div>
+
         <a
           id="whatsappBtn"
           href="#"
           target="_blank"
           rel="noopener"
-          class="btn btn-whatsapp"
-          style="width: 100%; padding: 1rem; font-size: 1.05rem; margin-bottom: 1.25rem;"
+          class="btn btn-whatsapp no-print"
+          style="width: 100%; padding: 1rem; font-size: 1.05rem; margin-bottom: 0.85rem;"
         >
           Enviar inscripción y comprobante por WhatsApp (+57 322 230 22 36)
         </a>
 
-        <details>
+        <button id="printReceiptBtn" type="button" class="btn btn-outline no-print" style="width: 100%; margin-bottom: 1.25rem;">
+          Imprimir o guardar comprobante en PDF
+        </button>
+
+        <details class="no-print">
           <summary style="cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--color-text-muted);">
             Ver vista previa del mensaje de WhatsApp
           </summary>
@@ -326,7 +346,7 @@
           ></pre>
         </details>
 
-        <div style="margin-top: 1.5rem;">
+        <div class="no-print" style="margin-top: 1.5rem;">
           <a href="./index.html" class="btn btn-outline">Volver al inicio</a>
         </div>
       </section>

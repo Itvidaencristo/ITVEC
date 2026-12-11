@@ -433,6 +433,19 @@ function initEnrollmentPage() {
       document.getElementById('successAmount').textContent = formatCOP(calculo.totalAPagarAhora);
       document.getElementById('successNequi').textContent =
         `${APP_CONFIG.pagos.nequiDaviplata} (${APP_CONFIG.pagos.titularCuenta})`;
+
+      // Llenar constancia imprimible / PDF
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('receiptDate', new Date().toLocaleString('es-CO'));
+      setTxt('receiptName', payload.nombreCompleto);
+      setTxt('receiptDoc', payload.documentoIdentidad);
+      setTxt('receiptChurch', payload.iglesiaCongregacion);
+      setTxt('receiptModality', `${calculo.esFamiliar ? `Grupo familiar (${calculo.personas})` : 'Personal'} · ${calculo.etiquetaModalidad}`);
+      document.getElementById('printReceiptBtn')?.addEventListener('click', () => window.print());
+
       const whatsappBtn = document.getElementById('whatsappBtn');
       whatsappBtn.href = waLink;
       if (esPreinscripcion) {

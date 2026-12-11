@@ -4,6 +4,8 @@ import { getSupabaseClient } from '../services/supabase-service.js';
 
 let todasLasFilas = [];
 let filtroActual = 'todos';
+let terminoBusqueda = '';
+let registroSeleccionado = null;
 
 function escapeHtml(val) {
   return String(val ?? '')
@@ -54,6 +56,7 @@ function descargarExcelCsv(filas) {
     'Modalidad Pago',
     'Personas',
     'Valor Total COP',
+    'Notas Admin',
   ];
 
   const lineas = [encabezados.map(escaparCsv).join(';')];
@@ -77,6 +80,7 @@ function descargarExcelCsv(filas) {
       r.modalidad_pago,
       r.cantidad_personas,
       r.valor_total,
+      r.notas_admin || '',
     ];
     lineas.push(cols.map(escaparCsv).join(';'));
   }
@@ -95,16 +99,145 @@ function descargarExcelCsv(filas) {
   URL.revokeObjectURL(url);
 }
 
+function obtenerFilasFiltradas() {
+  const q = terminoBusqueda.trim().toLowerCase();
+  return todasLasFilas.filter((r) => {
+    if (filtroActual !== 'todos' && r.estado_pago !== filtroActual) return false;
+    if (!q) return true;
+    const texto = [
+      r.codigo_inscripcion,
+      r.nombre_completo,
+      r.documento_identidad,
+      r.telefono_whatsapp,
+      r.correo,
+      r.iglesia_congregacion,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return texto.includes(q);
+  });
+}
+
+function actualizarKpis() {
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  const pre = todasLasFilas.filter((r) => r.estado_pago === 'preinscrito').length;
+  const pend = todasLasFilas.filter(
+    (r) => r.estado_pago === 'pendiente_whatsapp' || r.estado_pago === 'comprobante_enviado'
+  ).length;
+  const verifFilas = todasLasFilas.filter((r) => r.estado_pago === 'verificado');
+  const recaudo = verifFilas.reduce((acc, r) => acc + (Number(r.valor_total) || 0), 0);
+
+  set('kpiTotal', String(todasLasFilas.length));
+  set('kpiPre', String(pre));
+  set('kpiPend', String(pend));
+  set('kpiVerif', String(verifFilas.length));
+  set('kpiRecaudo', formatCOP(recaudo));
+}
+
+async function abrirDetalle(client, row) {
+  registroSeleccionado = row;
+  const modal = document.getElementById('detailModal');
+  const titleEl = document.getElementById('detailModalTitle');
+  const infoEl = document.getElementById('detailInfoGrid');
+  const familySec = document.getElementById('detailFamilySection');
+  const familyList = document.getElementById('detailFamilyList');
+  const docsList = document.getElementById('detailDocsList');
+  const notesInput = document.getElementById('detailAdminNotes');
+  const notesStatus = document.getElementById('saveNotesStatus');
+  const waBtn = document.getElementById('detailWhatsappBtn');
+
+  if (!modal) return;
+  titleEl.textContent = `${row.codigo_inscripcion} — ${row.nombre_completo}`;
+  notesInput.value = row.notas_admin || '';
+  notesStatus.textContent = '';
+  waBtn.href = crearEnlaceWhatsAppAdmin(row);
+
+  const fecha = row.created_at ? new Date(row.created_at).toLocaleString('es-CO') : '';
+  infoEl.innerHTML = `
+    <div><strong>Fecha de registro:</strong> ${escapeHtml(fecha)}</div>
+    <div><strong>Tipo estudiante:</strong> ${row.es_estudiante_antiguo ? 'Antiguo' : 'Nuevo'} · <strong>Edad:</strong> ${escapeHtml(row.edad)} años</div>
+    ${row.acudiente_info ? `<div><strong>Acudiente (menor):</strong> ${escapeHtml(row.acudiente_info)}</div>` : ''}
+    <div><strong>Documento:</strong> ${escapeHtml(row.documento_identidad)}</div>
+    <div><strong>Correo:</strong> ${escapeHtml(row.correo)} · <strong>WhatsApp:</strong> ${escapeHtml(row.telefono_whatsapp)}</div>
+    <div><strong>Iglesia:</strong> ${escapeHtml(row.iglesia_congregacion)}</div>
+    <div><strong>Matrícula:</strong> ${escapeHtml(row.tipo_inscripcion)} (${escapeHtml(row.cantidad_personas)} pers.) · ${escapeHtml(row.modalidad_pago)} · <strong>${escapeHtml(formatCOP(row.valor_total))}</strong></div>
+  `;
+
+  familySec.classList.add('hidden');
+  familyList.innerHTML = '';
+  docsList.innerHTML = '<span style="color: var(--color-text-muted); font-size: 0.88rem;">Cargando documentos...</span>';
+  modal.classList.remove('hidden');
+
+  // Cargar integrantes familiares si aplica
+  if (row.tipo_inscripcion === 'grupo_familiar') {
+    const { data: integrantes } = await client
+      .from('integrantes_grupo')
+      .select('*')
+      .eq('inscripcion_id', row.id);
+    if (integrantes && integrantes.length > 0) {
+      familySec.classList.remove('hidden');
+      familyList.innerHTML = integrantes
+        .map(
+          (m) => `
+          <div class="doc-item">
+            <div>
+              <strong>${escapeHtml(m.nombre_completo)}</strong> (${escapeHtml(m.documento_identidad)})<br>
+              <span style="font-size: 0.8rem; color: var(--color-text-muted);">${escapeHtml(m.correo)} ${m.telefono ? `· ${escapeHtml(m.telefono)}` : ''}</span>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+  }
+
+  // Cargar documentos y generar enlaces firmados temporales (5 min)
+  const { data: docs, error: docsErr } = await client
+    .from('documentos_inscripcion')
+    .select('*')
+    .eq('inscripcion_id', row.id);
+
+  if (docsErr) {
+    docsList.innerHTML = `<span style="color: var(--color-error); font-size: 0.88rem;">Error cargando documentos: ${escapeHtml(docsErr.message)}</span>`;
+    return;
+  }
+
+  if (!docs || docs.length === 0) {
+    docsList.innerHTML = '<span style="color: var(--color-text-muted); font-size: 0.88rem;">Sin documentos adjuntos (estudiante antiguo o preinscrito).</span>';
+    return;
+  }
+
+  const bucket = APP_CONFIG.supabase.bucketDocumentos;
+  const itemsHtml = [];
+  for (const d of docs) {
+    const { data: signed } = await client.storage.from(bucket).createSignedUrl(d.storage_path, 300);
+    const linkBtn = signed?.signedUrl
+      ? `<a href="${escapeHtml(signed.signedUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Abrir / Descargar</a>`
+      : '<span style="font-size: 0.8rem; color: var(--color-error);">No disponible</span>';
+    itemsHtml.push(`
+      <div class="doc-item">
+        <div>
+          <strong>${escapeHtml(d.tipo_documento.replaceAll('_', ' '))}</strong><br>
+          <span style="font-size: 0.8rem; color: var(--color-text-muted);">${escapeHtml(d.nombre_archivo)}</span>
+        </div>
+        ${linkBtn}
+      </div>
+    `);
+  }
+  docsList.innerHTML = itemsHtml.join('');
+}
+
 function renderTabla(client) {
   const tbody = document.getElementById('adminTableBody');
   if (!tbody) return;
 
-  const filtradas = filtroActual === 'todos'
-    ? todasLasFilas
-    : todasLasFilas.filter((r) => r.estado_pago === filtroActual);
+  actualizarKpis();
+  const filtradas = obtenerFilasFiltradas();
 
   if (filtradas.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color: var(--color-text-muted);">No hay registros en esta categoría.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color: var(--color-text-muted);">No hay registros que coincidan.</td></tr>';
     return;
   }
 
@@ -125,13 +258,21 @@ function renderTabla(client) {
               ${estados.map((est) => `<option value="${est}" ${r.estado_pago === est ? 'selected' : ''}>${est}</option>`).join('')}
             </select>
           </td>
-          <td>
+          <td style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm btn-detail" data-id="${escapeHtml(r.id)}">Ver detalle</button>
             <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">WhatsApp</a>
           </td>
         </tr>
       `;
     })
     .join('');
+
+  tbody.querySelectorAll('.btn-detail').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const row = todasLasFilas.find((x) => x.id === btn.dataset.id);
+      if (row) abrirDetalle(client, row);
+    });
+  });
 
   tbody.querySelectorAll('.estado-select').forEach((sel) => {
     sel.addEventListener('change', async () => {
@@ -151,6 +292,7 @@ function renderTabla(client) {
         sel.dataset.prev = nuevoEstado;
         const item = todasLasFilas.find((x) => x.id === id);
         if (item) item.estado_pago = nuevoEstado;
+        actualizarKpis();
       }
     });
   });
@@ -232,10 +374,75 @@ async function initAdmin() {
 
   document.getElementById('refreshBtn')?.addEventListener('click', () => cargarRegistros(client));
   document.getElementById('exportExcelBtn')?.addEventListener('click', () => {
-    const filtradas = filtroActual === 'todos'
-      ? todasLasFilas
-      : todasLasFilas.filter((r) => r.estado_pago === filtroActual);
-    descargarExcelCsv(filtradas);
+    descargarExcelCsv(obtenerFilasFiltradas());
+  });
+
+  document.getElementById('adminSearchInput')?.addEventListener('input', (e) => {
+    terminoBusqueda = e.target.value || '';
+    renderTabla(client);
+  });
+
+  const detailModal = document.getElementById('detailModal');
+  const cerrarModal = () => detailModal?.classList.add('hidden');
+  document.getElementById('closeDetailModalBtn')?.addEventListener('click', cerrarModal);
+  detailModal?.addEventListener('click', (e) => {
+    if (e.target === detailModal) cerrarModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && detailModal && !detailModal.classList.contains('hidden')) {
+      cerrarModal();
+    }
+  });
+
+  document.getElementById('saveNotesBtn')?.addEventListener('click', async () => {
+    if (!registroSeleccionado) return;
+    const notesInput = document.getElementById('detailAdminNotes');
+    const statusEl = document.getElementById('saveNotesStatus');
+    const nuevaNota = notesInput.value.trim();
+    statusEl.textContent = 'Guardando...';
+    const { error } = await client
+      .from('inscripciones')
+      .update({ notas_admin: nuevaNota || null })
+      .eq('id', registroSeleccionado.id);
+    if (error) {
+      statusEl.style.color = 'var(--color-error)';
+      statusEl.textContent = `Error: ${error.message}`;
+    } else {
+      registroSeleccionado.notas_admin = nuevaNota || null;
+      statusEl.style.color = 'var(--color-success)';
+      statusEl.textContent = '✓ Nota guardada';
+    }
+  });
+
+  document.getElementById('deleteSingleBtn')?.addEventListener('click', async () => {
+    if (!registroSeleccionado) return;
+    const ok = confirm(
+      `¿Seguro que deseas eliminar el registro ${registroSeleccionado.codigo_inscripcion} (${registroSeleccionado.nombre_completo}) y sus archivos adjuntos?`
+    );
+    if (!ok) return;
+
+    const { data: docs } = await client
+      .from('documentos_inscripcion')
+      .select('storage_path')
+      .eq('inscripcion_id', registroSeleccionado.id);
+    if (docs && docs.length > 0) {
+      const paths = docs.map((d) => d.storage_path).filter(Boolean);
+      if (paths.length > 0) {
+        await client.storage.from(APP_CONFIG.supabase.bucketDocumentos).remove(paths);
+      }
+    }
+
+    const { error } = await client
+      .from('inscripciones')
+      .delete()
+      .eq('id', registroSeleccionado.id);
+    if (error) {
+      alert(`Error eliminando registro: ${error.message}`);
+      return;
+    }
+
+    cerrarModal();
+    await cargarRegistros(client);
   });
 
   document.getElementById('deleteAllBtn')?.addEventListener('click', async () => {
