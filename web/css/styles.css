@@ -34,6 +34,7 @@ img {
   display: block;
   -webkit-user-drag: none;
   user-drag: none;
+  -webkit-touch-callout: none;
   pointer-events: none;
 }
 
@@ -1124,8 +1125,22 @@ table.pensum-table th {
   }
 }
 
-/* Impresión limpia de comprobante de inscripción */
+/* Impresión limpia de comprobante de inscripción; bloqueada en portada institucional */
 @media print {
+  body.protect-print * {
+    visibility: hidden !important;
+  }
+
+  body.protect-print::before {
+    content: "Contenido protegido — Instituto Teológico Vida en Cristo (ITVEC).";
+    visibility: visible !important;
+    display: block;
+    padding: 3rem;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #1b365d;
+  }
+
   .site-header,
   .site-footer,
   .whatsapp-float,

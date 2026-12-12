@@ -34,12 +34,23 @@ export function initContentProtection() {
   document.addEventListener('keydown', (e) => {
     const key = e.key.toLowerCase();
     const ctrlOrCmd = e.ctrlKey || e.metaKey;
+    const bloqueaImpresion = document.body.classList.contains('protect-print');
 
-    // Bloquear F12 y atajos de herramientas de desarrollador / ver código / guardar
+    // Bloquear PrintScreen (limpia portapapeles si el navegador lo permite)
+    if (e.key === 'PrintScreen') {
+      e.preventDefault();
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText('').catch(() => {});
+      }
+      return;
+    }
+
+    // Bloquear F12, herramientas de desarrollador, ver código fuente, guardar y captura de navegador
     if (
       e.key === 'F12' ||
-      (ctrlOrCmd && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
-      (ctrlOrCmd && (key === 'u' || key === 's'))
+      (ctrlOrCmd && e.shiftKey && (key === 'i' || key === 'j' || key === 'c' || key === 's')) ||
+      (ctrlOrCmd && (key === 'u' || key === 's')) ||
+      (bloqueaImpresion && ctrlOrCmd && key === 'p')
     ) {
       e.preventDefault();
       return;
@@ -48,6 +59,12 @@ export function initContentProtection() {
     // Bloquear Ctrl+C / Ctrl+X / Ctrl+A fuera de campos editables
     if (ctrlOrCmd && (key === 'c' || key === 'x' || key === 'a') && !esCampoEditable(e.target)) {
       e.preventDefault();
+    }
+  });
+
+  document.addEventListener('keyup', (e) => {
+    if (e.key === 'PrintScreen' && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText('').catch(() => {});
     }
   });
 }
