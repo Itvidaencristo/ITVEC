@@ -315,13 +315,34 @@ async function cargarRegistros(client) {
   renderTabla(client);
 }
 
+function bindPasswordToggle(inputId, btnId) {
+  const input = document.getElementById(inputId);
+  const btn = document.getElementById(btnId);
+  if (!input || !btn) return;
+  btn.addEventListener('click', () => {
+    const mostrar = input.type === 'password';
+    input.type = mostrar ? 'text' : 'password';
+    btn.textContent = mostrar ? 'Ocultar' : 'Ver';
+    btn.setAttribute('aria-pressed', String(mostrar));
+    btn.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+}
+
 async function initAdmin() {
+  bindPasswordToggle('adminPassword', 'togglePasswordBtn');
+  bindPasswordToggle('newAdminPassword', 'toggleNewPasswordBtn');
+
   const client = await getSupabaseClient();
   const loginSection = document.getElementById('loginSection');
+  const recoverySection = document.getElementById('recoverySection');
   const dashboardSection = document.getElementById('dashboardSection');
   const logoutBtn = document.getElementById('logoutBtn');
   const loginForm = document.getElementById('loginForm');
   const loginError = document.getElementById('loginError');
+  const loginSuccess = document.getElementById('loginSuccess');
+  const forgotBtn = document.getElementById('forgotPasswordBtn');
+  const recoveryForm = document.getElementById('recoveryForm');
+  const recoveryError = document.getElementById('recoveryError');
 
   if (!client) {
     loginForm.addEventListener('submit', (e) => e.preventDefault());
@@ -330,7 +351,17 @@ async function initAdmin() {
     return;
   }
 
+  let enRecuperacion = false;
+
   async function mostrarSiAutenticado() {
+    if (enRecuperacion) {
+      loginSection.classList.add('hidden');
+      dashboardSection.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+      recoverySection?.classList.remove('hidden');
+      return;
+    }
+    recoverySection?.classList.add('hidden');
     const { data } = await client.auth.getSession();
     const autenticado = Boolean(data?.session);
     loginSection.classList.toggle('hidden', autenticado);
@@ -341,9 +372,76 @@ async function initAdmin() {
     }
   }
 
+  client.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      enRecuperacion = true;
+      mostrarSiAutenticado();
+    }
+  });
+
+  forgotBtn?.addEventListener('click', async () => {
+    loginError.classList.add('hidden');
+    loginSuccess?.classList.add('hidden');
+    const email = document.getElementById('adminEmail').value.trim();
+    if (!email) {
+      loginError.textContent = 'Escribe primero tu correo electrónico arriba y luego haz clic en recuperar contraseña.';
+      loginError.classList.remove('hidden');
+      document.getElementById('adminEmail')?.focus();
+      return;
+    }
+    forgotBtn.disabled = true;
+    forgotBtn.textContent = 'Enviando enlace...';
+    try {
+      const redirectTo = `${window.location.origin}${window.location.pathname}`;
+      const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) {
+        loginError.textContent = `No se pudo enviar el correo de recuperación: ${error.message}`;
+        loginError.classList.remove('hidden');
+        return;
+      }
+      if (loginSuccess) {
+        loginSuccess.textContent = `Te enviamos un enlace de recuperación a ${email}. Revisa tu bandeja de entrada o carpeta de spam.`;
+        loginSuccess.classList.remove('hidden');
+      }
+    } finally {
+      forgotBtn.disabled = false;
+      forgotBtn.textContent = '¿Olvidaste tu contraseña? Recupérala aquí';
+    }
+  });
+
+  recoveryForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    recoveryError?.classList.add('hidden');
+    const newPassword = document.getElementById('newAdminPassword').value;
+    const saveBtn = document.getElementById('saveNewPasswordBtn');
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Guardando...';
+    }
+    try {
+      const { error } = await client.auth.updateUser({ password: newPassword });
+      if (error) {
+        if (recoveryError) {
+          recoveryError.textContent = `No se pudo actualizar la contraseña: ${error.message}`;
+          recoveryError.classList.remove('hidden');
+        }
+        return;
+      }
+      enRecuperacion = false;
+      alert('Contraseña actualizada correctamente. Ya estás dentro del panel.');
+      await mostrarSiAutenticado();
+    } finally {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Guardar nueva contraseña';
+      }
+    }
+  });
+
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     loginError.classList.add('hidden');
+    loginSuccess?.classList.add('hidden');
     const loginBtn = document.getElementById('loginBtn');
     const email = document.getElementById('adminEmail').value.trim();
     const password = document.getElementById('adminPassword').value;
