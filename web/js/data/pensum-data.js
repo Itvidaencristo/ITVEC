@@ -6,6 +6,8 @@
 export const DOCENTES = [
   {
     iniciales: 'CE',
+    foto: './assets/docentes/claudio-espinosa.jpg',
+    posicionFoto: 'center 14%',
     nombre: 'Pastor Claudio Espinosa',
     cargo: 'Docente · Comité Académico',
     resumen:
@@ -13,6 +15,8 @@ export const DOCENTES = [
   },
   {
     iniciales: 'MC',
+    foto: './assets/docentes/maria-cristina-fernandez.jpg',
+    posicionFoto: 'center 18%',
     nombre: 'Pastora María Cristina Fernández',
     cargo: 'Docente',
     resumen:
@@ -20,6 +24,8 @@ export const DOCENTES = [
   },
   {
     iniciales: 'NE',
+    foto: './assets/docentes/nicolas-espinosa.jpg',
+    posicionFoto: 'center 22%',
     nombre: 'Pastor Nicolás Espinosa',
     cargo: 'Docente · Comité Académico',
     resumen:
@@ -27,6 +33,8 @@ export const DOCENTES = [
   },
   {
     iniciales: 'CD',
+    foto: './assets/docentes/catalina-diaz.jpg',
+    posicionFoto: 'center 18%',
     nombre: 'Pastora Catalina Díaz',
     cargo: 'Docente',
     resumen:
@@ -34,6 +42,8 @@ export const DOCENTES = [
   },
   {
     iniciales: 'CC',
+    foto: './assets/docentes/camilo-chinchilla.jpg',
+    posicionFoto: 'center 20%',
     nombre: 'Pastor Camilo Chinchilla',
     cargo: 'Director · Docente · Comité Académico',
     resumen:
@@ -41,6 +51,8 @@ export const DOCENTES = [
   },
   {
     iniciales: 'CY',
+    foto: './assets/docentes/camila-yepes.jpg',
+    posicionFoto: 'center 20%',
     nombre: 'Pastora Camila Yepes',
     cargo: 'Secretaria Académica · Docente',
     resumen:
@@ -48,6 +60,8 @@ export const DOCENTES = [
   },
   {
     iniciales: 'JM',
+    foto: './assets/docentes/juan-carlos-melo.jpg',
+    posicionFoto: 'center 22%',
     nombre: 'Juan Carlos Melo',
     cargo: 'Docente · Comité Académico',
     resumen:
@@ -55,6 +69,8 @@ export const DOCENTES = [
   },
   {
     iniciales: 'PE',
+    foto: './assets/docentes/paola-espinosa.jpg',
+    posicionFoto: 'center 18%',
     nombre: 'Paola Espinosa',
     cargo: 'Docente',
     resumen:

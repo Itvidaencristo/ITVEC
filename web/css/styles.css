@@ -459,14 +459,25 @@ a.btn-primary:hover,
 }
 
 .avatar-placeholder {
-  width: 48px;
-  height: 48px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-accent);
   display: grid;
   place-items: center;
   font-weight: 700;
+  flex-shrink: 0;
+}
+
+.teacher-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-surface-alt);
   flex-shrink: 0;
 }
 

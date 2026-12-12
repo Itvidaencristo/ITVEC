@@ -41,9 +41,13 @@ function renderDocentes() {
 
   container.innerHTML = DOCENTES.map(
     (d) => `
-    <article class="card teacher-card">
+    <article class="card teacher-card reveal">
       <div class="teacher-head">
-        <div class="avatar-placeholder" aria-hidden="true">${d.iniciales}</div>
+        ${
+          d.foto
+            ? `<img src="${d.foto}" alt="Foto de ${d.nombre}" class="teacher-avatar" style="object-position: ${d.posicionFoto || 'center 20%'};" loading="lazy" width="68" height="68" />`
+            : `<div class="avatar-placeholder" aria-hidden="true">${d.iniciales}</div>`
+        }
         <div>
           <h3>${d.nombre}</h3>
           <div class="teacher-role">${d.cargo}</div>
