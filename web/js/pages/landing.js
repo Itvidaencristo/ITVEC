@@ -1,3 +1,4 @@
+import { APP_CONFIG } from '../config.js';
 import { DOCENTES, PENSUM_SEMESTRES } from '../data/pensum-data.js';
 import { initContentProtection } from '../services/protect.js';
 
@@ -138,9 +139,84 @@ function renderPensum() {
   draw();
 }
 
+function initCountdown() {
+  const el = document.getElementById('countdownHero');
+  if (!el) return;
+  const cierreIso = APP_CONFIG?.instituto?.cohorteActiva?.cierreMatriculas || '2027-02-10';
+  const cierre = new Date(`${cierreIso}T23:59:59-05:00`);
+  const ahora = new Date();
+  const diffDias = Math.ceil((cierre.getTime() - ahora.getTime()) / (1000 * 60 * 60 * 24));
+
+  if (diffDias > 1) {
+    el.textContent = `Faltan ${diffDias} días para el cierre de matrículas con descuento`;
+    el.classList.remove('hidden');
+  } else if (diffDias === 1) {
+    el.textContent = '¡Último día para matricularte con hasta 30% de descuento!';
+    el.classList.remove('hidden');
+  }
+}
+
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('#navLinks a[href^="#"]'));
+  if (navLinks.length === 0) return;
+  const sections = navLinks
+    .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .filter((item) => item.section);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.remove('active-section'));
+        const match = sections.find((s) => s.section === entry.target);
+        if (match) match.link.classList.add('active-section');
+      });
+    },
+    { rootMargin: '-35% 0px -55% 0px' }
+  );
+
+  sections.forEach(({ section }) => observer.observe(section));
+}
+
+function initRevealAnimations() {
+  const items = document.querySelectorAll('.reveal');
+  if (items.length === 0) return;
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  items.forEach((el) => observer.observe(el));
+}
+
+function initBackToTop() {
+  const btn = document.getElementById('backToTopBtn');
+  if (!btn) return;
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 500);
+  }, { passive: true });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initContentProtection();
   initNavToggle();
   renderDocentes();
   renderPensum();
+  initCountdown();
+  initScrollSpy();
+  initRevealAnimations();
+  initBackToTop();
 });
