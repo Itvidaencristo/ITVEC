@@ -1,6 +1,7 @@
 import { APP_CONFIG } from '../config.js';
 import { DOCENTES, PENSUM_SEMESTRES } from '../data/pensum-data.js';
 import { initContentProtection } from '../services/protect.js';
+import { initAnalytics } from '../services/analytics.js';
 
 function initNavToggle() {
   const toggle = document.getElementById('navToggle');
@@ -45,7 +46,7 @@ function renderDocentes() {
       <div class="teacher-head">
         ${
           d.foto
-            ? `<img src="${d.foto}" alt="Foto de ${d.nombre}" class="teacher-avatar" style="object-position: ${d.posicionFoto || 'center 20%'};" loading="lazy" width="68" height="68" />`
+            ? `<img src="${d.foto}" alt="Foto de ${d.nombre}" class="teacher-avatar" style="object-position: ${d.posicionFoto || 'center 20%'};" loading="lazy" decoding="async" width="68" height="68" />`
             : `<div class="avatar-placeholder" aria-hidden="true">${d.iniciales}</div>`
         }
         <div>
@@ -59,15 +60,78 @@ function renderDocentes() {
   ).join('');
 }
 
+function normalizeText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 function renderPensum() {
   const tabsEl = document.getElementById('pensumTabs');
   const contentEl = document.getElementById('pensumContent');
+  const searchInput = document.getElementById('pensumSearch');
+  const searchClearBtn = document.getElementById('pensumSearchClear');
   if (!tabsEl || !contentEl) return;
 
   // Mostrar Sexto Semestre por defecto (cohorte activa 2027)
   let activeSemestre = 6;
+  let searchTerm = '';
+
+  function drawSearchResults() {
+    const query = normalizeText(searchTerm.trim());
+    const matches = [];
+    PENSUM_SEMESTRES.forEach((s) => {
+      s.materias.forEach((m) => {
+        const haystack = normalizeText(`${m.nombre} ${m.division} ${m.descripcion} ${s.titulo}`);
+        if (haystack.includes(query)) {
+          matches.push({ semestre: s.titulo, activo2027: s.activo2027, ...m });
+        }
+      });
+    });
+
+    tabsEl.classList.add('hidden');
+
+    if (matches.length === 0) {
+      contentEl.innerHTML = `
+        <div class="alert-box info">
+          No encontramos materias que coincidan con <strong>"${searchTerm.trim().replace(/</g, '&lt;')}"</strong>.
+          Intenta con otra palabra clave (por ejemplo: <em>Biblia</em>, <em>Teología</em>, <em>Evangelismo</em> o <em>Liderazgo</em>).
+        </div>
+      `;
+      return;
+    }
+
+    contentEl.innerHTML = `
+      <p class="pensum-search-meta">
+        Mostrando <strong>${matches.length}</strong> ${matches.length === 1 ? 'materia encontrada' : 'materias encontradas'} en el plan de estudios:
+      </p>
+      <div class="grid-2">
+        ${matches
+          .map(
+            (m) => `
+          <div class="card">
+            <div class="section-eyebrow" style="margin-bottom: 0.35rem;">
+              ${m.semestre} · ${m.division} · ${m.horas} horas${m.activo2027 ? ' ★' : ''}
+            </div>
+            <h3>${m.nombre}</h3>
+            <p>${m.descripcion}</p>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  }
 
   function draw() {
+    if (searchTerm.trim()) {
+      drawSearchResults();
+      return;
+    }
+
+    tabsEl.classList.remove('hidden');
+
     tabsEl.innerHTML = PENSUM_SEMESTRES.map(
       (s) => `
       <button
@@ -140,7 +204,46 @@ function renderPensum() {
     });
   }
 
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchTerm = searchInput.value;
+      if (searchClearBtn) {
+        searchClearBtn.classList.toggle('hidden', !searchTerm.trim());
+      }
+      draw();
+    });
+  }
+
+  if (searchClearBtn && searchInput) {
+    searchClearBtn.addEventListener('click', () => {
+      searchTerm = '';
+      searchInput.value = '';
+      searchClearBtn.classList.add('hidden');
+      draw();
+      searchInput.focus();
+    });
+  }
+
   draw();
+}
+
+function initCopyButtons() {
+  document.querySelectorAll('.btn-copy[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy') || '';
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const original = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      } catch {
+        // Si el navegador bloquea clipboard API, el usuario igual puede seleccionar y copiar el texto
+      }
+    });
+  });
 }
 
 function initCountdown() {
@@ -215,10 +318,12 @@ function initBackToTop() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAnalytics();
   initContentProtection();
   initNavToggle();
   renderDocentes();
   renderPensum();
+  initCopyButtons();
   initCountdown();
   initScrollSpy();
   initRevealAnimations();

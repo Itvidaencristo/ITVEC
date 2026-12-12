@@ -3,6 +3,7 @@ import { calcularCostosMatricula, formatCOP } from '../services/calculator.js';
 import { isSupabaseConfigured, registrarInscripcion } from '../services/supabase-service.js';
 import { generarEnlaceWhatsApp, generarMensajeWhatsApp } from '../services/whatsapp.js';
 import { initContentProtection } from '../services/protect.js';
+import { initAnalytics } from '../services/analytics.js';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_MIME_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png', 'image/webp']);
@@ -466,6 +467,7 @@ function initEnrollmentPage() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAnalytics();
   initContentProtection();
   initEnrollmentPage();
 });

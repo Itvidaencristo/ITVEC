@@ -30,8 +30,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/tokens.css?v=12" />
-  <link rel="stylesheet" href="./css/styles.css?v=12" />
+  <link rel="stylesheet" href="./css/tokens.css?v=14" />
+  <link rel="stylesheet" href="./css/styles.css?v=14" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,6 +44,46 @@
       "https://www.youtube.com/@ITVIDAENCRISTO",
       "https://www.facebook.com/1559137247273678",
       "https://www.instagram.com/itvidaencristo/"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Cómo y cuándo se dictan las clases?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las clases del Sexto Semestre 2027 se dictan de forma 100% virtual a través de Microsoft Teams todos los jueves de 7:00 p. m. a 9:00 p. m., desde el 4 de febrero hasta el 27 de mayo de 2027."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo funciona el descuento de Grupo Familiar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Aplica cuando se inscriben 2 o más personas del mismo núcleo familiar. En pago único (hasta el 10 de febrero de 2027) obtienen 30% de descuento ($168.000 por persona) y en modalidad mensual (4 cuotas) obtienen 20% de descuento ($48.000 mensuales por persona)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Dónde realizo el pago y cómo envío el comprobante?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Una vez diligencies el formulario en línea, recibirás un código de inscripción. Realizas tu transferencia por Nequi o Daviplata (3222302236, Camilo Chinchilla) y envías el comprobante junto con tu código directamente a nuestro WhatsApp Business (+57 322 230 22 36)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué pasa si no puedo asistir a una clase en vivo?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las clases perdidas deben justificarse y recuperarse viendo la grabación de la sesión y presentando el trabajo correspondiente. El costo por recuperación de clase es de $20.000."
+        }
+      }
     ]
   }
   </script>
@@ -65,7 +105,7 @@
         <li><a href="#costos">Costos</a></li>
         <li><a href="#admision">Admisión</a></li>
         <li><a href="#faq">Preguntas</a></li>
-        <li><a href="https://itvidaencristo.github.io/portal-academico/" target="_blank" rel="noopener" class="btn btn-accent btn-sm">Portal Académico</a></li>
+        <li><a href="https://itvidaencristo.github.io/portal-academico/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Portal Académico ↗</a></li>
         <li><a href="./inscripcion.html" class="btn btn-primary btn-sm">Inscribirme</a></li>
       </ul>
     </div>
@@ -92,9 +132,9 @@
             href="https://itvidaencristo.github.io/portal-academico/"
             target="_blank"
             rel="noopener"
-            class="btn btn-accent"
+            class="btn btn-outline-light"
           >
-            Portal Académico
+            Portal Académico ↗
           </a>
         </div>
       </div>
@@ -243,6 +283,17 @@
         </p>
       </div>
 
+      <div class="pensum-search-bar">
+        <label for="pensumSearch" class="skip-link">Buscar materia en el pensum</label>
+        <input
+          id="pensumSearch"
+          type="search"
+          class="pensum-search-input"
+          placeholder="Buscar materia o tema (ej. Biblia, Evangelismo, Liderazgo...)"
+          autocomplete="off"
+        />
+        <button id="pensumSearchClear" type="button" class="btn btn-outline btn-sm hidden">Limpiar</button>
+      </div>
       <div id="pensumTabs" class="tabs" role="tablist"></div>
       <div id="pensumContent"></div>
     </div>
@@ -304,7 +355,8 @@
 
       <div class="alert-box info">
         <strong>¿Cómo se realizan los pagos?</strong>
-        Los pagos se centralizan en <strong>Nequi o Daviplata al número 3222302236</strong> (a nombre de
+        Los pagos se centralizan en <strong>Nequi o Daviplata al número 3222302236</strong>
+        <button type="button" class="btn-copy" data-copy="3222302236">Copiar</button> (a nombre de
         <strong>Camilo Chinchilla</strong>) y el comprobante se gestiona directamente por nuestro chat de
         <strong>WhatsApp Business (+57 322 230 22 36)</strong> al finalizar tu inscripción en línea.
       </div>

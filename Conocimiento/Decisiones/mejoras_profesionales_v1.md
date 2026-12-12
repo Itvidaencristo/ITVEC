@@ -58,3 +58,9 @@
 9. **Unificación de Proyectos ITVEC en GitHub, Supabase y Antigravity IDE (12 de diciembre de 2026):**
    - Se transfirió el repositorio del Portal Académico a la organización oficial `Itvidaencristo/portal-academico` (`https://itvidaencristo.github.io/portal-academico/`) y se actualizó el enlace del botón **Portal Académico** en `web/index.html`.
    - Se clonó localmente en `F:\ITVEC\Portal_Academico` y se creó el espacio de trabajo unificado `F:\ITVEC\ITVEC.code-workspace` para abrir ambos proyectos juntos en Antigravity IDE.
+10. **Auditoría de Calidad Web — UX, Rendimiento, SEO y Analítica (12 de diciembre de 2026):**
+   - **Jerarquía de CTAs:** Se dejó un único botón principal destacado para inscripciones en la portada (`btn-accent` en el Hero y `btn-primary` en la barra superior), diferenciando **Portal Académico ↗** con estilo secundario (`btn-outline-light` / `btn-outline`).
+   - **UX y accesibilidad:** Se eliminó el bloqueo global de selección de texto (`user-select: none` y `selectstart`/`copy`) manteniendo protegidas únicamente las imágenes (clic derecho y arrastre), y se añadió un botón **Copiar** junto al número de Nequi/Daviplata (`3222302236`) en la portada.
+   - **Rendimiento y caché:** Se optimizaron las 8 fotografías de docentes en `web/assets/docentes/` (de ~643 KB a ~75 KB en total, ~88% menos peso), se unificó la versión de caché CSS (`?v=14`) en todas las páginas HTML y se limpiaron reglas duplicadas en `web/css/styles.css`.
+   - **Navegación y SEO:** Se añadió el pie de página consistente (`no-print`) en `web/inscripcion.html`, datos estructurados `FAQPage` (JSON-LD) en `web/index.html` y un buscador instantáneo de materias en el Pensum.
+   - **Analítica ligera opcional:** Se añadió `web/js/services/analytics.js` y `APP_CONFIG.analytics.cloudflareBeaconToken` en `web/js/config.js` para activar Cloudflare Web Analytics ($0/mes, sin cookies) cuando se configure el token.

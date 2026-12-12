@@ -40,4 +40,9 @@ export const APP_CONFIG = {
     anonKey: 'sb_publishable_jgo9OMvmBrQhLOJpi0sFCQ_B5GE_XZZ',
     bucketDocumentos: 'documentos-admision',
   },
+  analytics: {
+    // Opcional ($0/mes, sin cookies): pegar aquí el token de Cloudflare Web Analytics
+    // cuando desees medir visitas y dispositivos desde dash.cloudflare.com.
+    cloudflareBeaconToken: '',
+  },
 };
