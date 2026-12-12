@@ -55,3 +55,6 @@
 8. **Mejoras Visuales de Portada y Experiencia (11 de diciembre de 2026):**
    - Se añadió la **franja de cifras clave** (6 semestres, 24 materias, 8 docentes, 100% virtual), el **contador automático** hacia el cierre de matrículas (`10 feb 2027`), la **guía visual "Cómo inscribirte en 3 pasos"**, **íconos SVG editoriales** en tarjetas, **indicador de sección activa** en el menú, animaciones suaves al bajar (`IntersectionObserver`) y botón discreto **Volver arriba**.
    - Se integraron las **8 fotografías reales del cuerpo docente** en `web/assets/docentes/` (`claudio-espinosa.jpg`, `maria-cristina-fernandez.jpg`, `nicolas-espinosa.jpg`, `catalina-diaz.jpg`, `camilo-chinchilla.jpg`, `camila-yepes.jpg`, `juan-carlos-melo.jpg`, `paola-espinosa.jpg`) con encuadre circular y borde dorado institucional.
+9. **Unificación de Proyectos ITVEC en GitHub, Supabase y Antigravity IDE (12 de diciembre de 2026):**
+   - Se transfirió el repositorio del Portal Académico a la organización oficial `Itvidaencristo/portal-academico` (`https://itvidaencristo.github.io/portal-academico/`) y se actualizó el enlace del botón **Portal Académico** en `web/index.html`.
+   - Se clonó localmente en `F:\ITVEC\Portal_Academico` y se creó el espacio de trabajo unificado `F:\ITVEC\ITVEC.code-workspace` para abrir ambos proyectos juntos en Antigravity IDE.
