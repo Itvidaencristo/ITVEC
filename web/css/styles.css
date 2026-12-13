@@ -1176,6 +1176,112 @@ table.pensum-table th {
   }
 }
 
+/* Sección de Videos: Invitación del Director y Testimonios */
+.director-video-card {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.video-frame {
+  background: #0f172a;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.video-player {
+  width: 100%;
+  max-height: 440px;
+  display: block;
+  object-fit: contain;
+  background: #0f172a;
+}
+
+.video-frame-compact .video-player {
+  max-height: 380px;
+}
+
+.director-video-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--color-primary);
+  margin: 0.65rem 0 0.75rem;
+}
+
+.director-video-info p {
+  color: var(--color-text-muted);
+  font-size: 0.96rem;
+  margin-bottom: 1.15rem;
+}
+
+.video-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(197, 155, 39, 0.16);
+  color: #8a6808;
+  border: 1px solid rgba(197, 155, 39, 0.4);
+}
+
+.video-badge-subtle {
+  background: var(--color-surface-alt);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.director-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.director-author strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+}
+
+.director-author span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.director-mini-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--color-accent);
+  flex-shrink: 0;
+}
+
+.testimonial-video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.testimonial-video-body h3 {
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin: 0.55rem 0 0.25rem;
+}
+
+.testimonial-video-body p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
 /* Buscador rápido de Pensum */
 .pensum-search-bar {
   display: flex;
@@ -1260,7 +1366,8 @@ table.pensum-table th {
 @media (max-width: 900px) {
   .hero-grid,
   .form-layout,
-  .grid-3 {
+  .grid-3,
+  .director-video-card {
     grid-template-columns: 1fr;
   }
 

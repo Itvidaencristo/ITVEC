@@ -6,7 +6,7 @@
 export function initContentProtection() {
   const esImagenProtegida = (target) =>
     target instanceof HTMLElement &&
-    Boolean(target.closest('img, .teacher-head, .brand-logo'));
+    Boolean(target.closest('img, video, .teacher-head, .brand-logo'));
 
   document.addEventListener('contextmenu', (e) => {
     if (esImagenProtegida(e.target)) {

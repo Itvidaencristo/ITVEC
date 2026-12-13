@@ -317,6 +317,20 @@ function initBackToTop() {
   });
 }
 
+function initVideoPlaybackSync() {
+  const videos = Array.from(document.querySelectorAll('video.video-player'));
+  if (videos.length < 2) return;
+  videos.forEach((video) => {
+    video.addEventListener('play', () => {
+      videos.forEach((other) => {
+        if (other !== video && !other.paused) {
+          other.pause();
+        }
+      });
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initAnalytics();
   initContentProtection();
@@ -324,6 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderDocentes();
   renderPensum();
   initCopyButtons();
+  initVideoPlaybackSync();
   initCountdown();
   initScrollSpy();
   initRevealAnimations();

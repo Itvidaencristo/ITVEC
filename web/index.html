@@ -30,8 +30,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="./css/tokens.css?v=14" />
-  <link rel="stylesheet" href="./css/styles.css?v=14" />
+  <link rel="stylesheet" href="./css/tokens.css?v=15" />
+  <link rel="stylesheet" href="./css/styles.css?v=15" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -100,6 +100,7 @@
       <button id="navToggle" class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span></button>
       <ul id="navLinks" class="nav-links">
         <li><a href="#proposito">Propósito</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
         <li><a href="#docentes">Docentes</a></li>
         <li><a href="#pensum">Pensum</a></li>
         <li><a href="#costos">Costos</a></li>
@@ -244,8 +245,110 @@
     </div>
   </section>
 
+  <!-- Invitación del Director y Testimonios -->
+  <section id="testimonios" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Voces Reales del Instituto</div>
+        <h2 class="section-title">Invitación del Director y Testimonios</h2>
+        <p class="section-subtitle">
+          Escucha la invitación oficial a nuestras inscripciones 2027 y conoce la experiencia real
+          de estudiantes que se forman en el Instituto Teológico Vida en Cristo.
+        </p>
+      </div>
+
+      <!-- Video Destacado: Invitación del Director -->
+      <article class="card director-video-card reveal">
+        <div class="video-frame">
+          <video
+            class="video-player"
+            controls
+            playsinline
+            preload="metadata"
+            controlsList="nodownload"
+            aria-label="Video de invitación a inscripciones por parte del Director del ITVEC, Pastor Camilo Chinchilla"
+          >
+            <source src="./assets/videos/invitacion-director-camilo-chinchilla.mp4#t=0.5" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video HTML5.
+          </video>
+        </div>
+        <div class="director-video-info">
+          <span class="video-badge">Mensaje Oficial · 0:39</span>
+          <h3>Invitación a las Inscripciones 2027</h3>
+          <p>
+            El Director del ITVEC te comparte el corazón de este programa de formación bíblica y
+            teológica 100% virtual, y te invita a ser parte del <strong>Sexto Semestre 2027</strong>.
+          </p>
+          <div class="director-author">
+            <img
+              src="./assets/docentes/camilo-chinchilla.jpg"
+              alt="Foto del Pastor Camilo Chinchilla"
+              class="director-mini-avatar"
+              loading="lazy"
+              decoding="async"
+              width="48"
+              height="48"
+            />
+            <div>
+              <strong>Pastor Camilo Chinchilla</strong>
+              <span>Director · Instituto Teológico Vida en Cristo</span>
+            </div>
+          </div>
+          <div style="margin-top: 1.25rem;">
+            <a href="./inscripcion.html" class="btn btn-primary">Inscribirme ahora</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonios de Estudiantes -->
+      <div class="grid-2" style="margin-top: 1.75rem;">
+        <article class="card testimonial-video-card reveal">
+          <div class="video-frame video-frame-compact">
+            <video
+              class="video-player"
+              controls
+              playsinline
+              preload="metadata"
+              controlsList="nodownload"
+              aria-label="Testimonio de experiencia de estudio en el ITVEC por Virginia Quintero"
+            >
+              <source src="./assets/videos/testimonio-virginia-quintero.mp4#t=0.5" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+          </div>
+          <div class="testimonial-video-body">
+            <span class="video-badge video-badge-subtle">Testimonio Estudiantil · 0:12</span>
+            <h3>Virginia Quintero</h3>
+            <p>Experiencia de estudio y formación bíblica en el ITVEC.</p>
+          </div>
+        </article>
+
+        <article class="card testimonial-video-card reveal">
+          <div class="video-frame video-frame-compact">
+            <video
+              class="video-player"
+              controls
+              playsinline
+              preload="metadata"
+              controlsList="nodownload"
+              aria-label="Testimonio de experiencia de estudio en el ITVEC por Martha Espinosa"
+            >
+              <source src="./assets/videos/testimonio-martha-espinosa.mp4#t=0.5" type="video/mp4" />
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+          </div>
+          <div class="testimonial-video-body">
+            <span class="video-badge video-badge-subtle">Testimonio Estudiantil · 1:38</span>
+            <h3>Martha Espinosa</h3>
+            <p>Experiencia de estudio y crecimiento ministerial en el ITVEC.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- Organigrama y Docentes -->
-  <section id="docentes" class="section section-alt">
+  <section id="docentes" class="section">
     <div class="container">
       <div class="section-header">
         <div class="section-eyebrow">Equipo Ministerial y Académico</div>
@@ -272,7 +375,7 @@
   </section>
 
   <!-- Pensum -->
-  <section id="pensum" class="section">
+  <section id="pensum" class="section section-alt">
     <div class="container">
       <div class="section-header">
         <div class="section-eyebrow">Plan de Estudios (3 Años · 6 Semestres)</div>
@@ -300,7 +403,7 @@
   </section>
 
   <!-- Costos -->
-  <section id="costos" class="section section-alt">
+  <section id="costos" class="section">
     <div class="container">
       <div class="section-header">
         <div class="section-eyebrow">Inversión Académica 2027</div>
@@ -364,7 +467,7 @@
   </section>
 
   <!-- Admisión y Becas -->
-  <section id="admision" class="section">
+  <section id="admision" class="section section-alt">
     <div class="container">
       <div class="section-header">
         <div class="section-eyebrow">Proceso de Admisión</div>
@@ -457,7 +560,7 @@
   </section>
 
   <!-- Preguntas Frecuentes -->
-  <section id="faq" class="section section-alt">
+  <section id="faq" class="section">
     <div class="container">
       <div class="section-header">
         <div class="section-eyebrow">Resuelve tus dudas</div>

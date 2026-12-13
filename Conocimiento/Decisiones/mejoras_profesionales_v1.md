@@ -64,3 +64,6 @@
    - **Rendimiento y caché:** Se optimizaron las 8 fotografías de docentes en `web/assets/docentes/` (de ~643 KB a ~75 KB en total, ~88% menos peso), se unificó la versión de caché CSS (`?v=14`) en todas las páginas HTML y se limpiaron reglas duplicadas en `web/css/styles.css`.
    - **Navegación y SEO:** Se añadió el pie de página consistente (`no-print`) en `web/inscripcion.html`, datos estructurados `FAQPage` (JSON-LD) en `web/index.html` y un buscador instantáneo de materias en el Pensum.
    - **Analítica ligera opcional:** Se añadió `web/js/services/analytics.js` y `APP_CONFIG.analytics.cloudflareBeaconToken` en `web/js/config.js` para activar Cloudflare Web Analytics ($0/mes, sin cookies) cuando se configure el token.
+11. **Video de Invitación del Director y Testimonios Estudiantiles (12 de diciembre de 2026):**
+   - Se integraron en `web/assets/videos/` y en la nueva sección `#testimonios` de `web/index.html` el video oficial de invitación del Director **Pastor Camilo Chinchilla** (`0:39`) y los testimonios reales de **Virginia Quintero** (`0:12`) y **Martha Espinosa** (`1:38`).
+   - Se configuró `preload="metadata"`, `#t=0.5` para vista previa inmediata sin penalizar la carga inicial, `controlsList="nodownload"`, pausa automática entre videos (`initVideoPlaybackSync` en `web/js/pages/landing.js`) y versión de caché CSS unificada (`?v=15`).
