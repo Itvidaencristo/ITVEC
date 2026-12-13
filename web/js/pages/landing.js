@@ -319,15 +319,19 @@ function initBackToTop() {
 
 function initVideoPlaybackSync() {
   const videos = Array.from(document.querySelectorAll('video.video-player'));
-  if (videos.length < 2) return;
+  if (videos.length === 0) return;
   videos.forEach((video) => {
+    const frame = video.closest('.video-frame');
     video.addEventListener('play', () => {
+      frame?.classList.add('is-playing');
       videos.forEach((other) => {
         if (other !== video && !other.paused) {
           other.pause();
         }
       });
     });
+    video.addEventListener('pause', () => frame?.classList.remove('is-playing'));
+    video.addEventListener('ended', () => frame?.classList.remove('is-playing'));
   });
 }
 

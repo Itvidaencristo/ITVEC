@@ -1186,11 +1186,48 @@ table.pensum-table th {
 }
 
 .video-frame {
-  background: #0f172a;
+  position: relative;
+  background: linear-gradient(160deg, #0f172a 0%, #1b365d 100%);
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+  border: 2px solid rgba(197, 155, 39, 0.35);
+  box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.45);
+}
+
+.video-brand-watermark {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.6rem 0.28rem 0.32rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(197, 155, 39, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: opacity 0.25s ease;
+}
+
+.video-brand-watermark img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.video-frame.is-playing .video-brand-watermark {
+  opacity: 0.72;
 }
 
 .video-player {
