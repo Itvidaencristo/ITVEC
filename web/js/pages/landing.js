@@ -320,18 +320,38 @@ function initBackToTop() {
 function initVideoPlaybackSync() {
   const videos = Array.from(document.querySelectorAll('video.video-player'));
   if (videos.length === 0) return;
+  const INTRO_SECONDS = 5;
+
   videos.forEach((video) => {
     const frame = video.closest('.video-frame');
+    const banner = frame?.querySelector('.video-speaker-banner');
+
+    const updateBannerVisibility = () => {
+      if (!banner) return;
+      const show = video.paused ? video.currentTime <= INTRO_SECONDS : video.currentTime <= INTRO_SECONDS;
+      banner.classList.toggle('show-intro', show);
+    };
+
     video.addEventListener('play', () => {
       frame?.classList.add('is-playing');
+      updateBannerVisibility();
       videos.forEach((other) => {
         if (other !== video && !other.paused) {
           other.pause();
         }
       });
     });
-    video.addEventListener('pause', () => frame?.classList.remove('is-playing'));
-    video.addEventListener('ended', () => frame?.classList.remove('is-playing'));
+
+    video.addEventListener('timeupdate', updateBannerVisibility);
+    video.addEventListener('seeked', updateBannerVisibility);
+    video.addEventListener('pause', () => {
+      frame?.classList.remove('is-playing');
+      updateBannerVisibility();
+    });
+    video.addEventListener('ended', () => {
+      frame?.classList.remove('is-playing');
+      banner?.classList.add('show-intro');
+    });
   });
 }
 

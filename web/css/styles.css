@@ -1230,6 +1230,49 @@ table.pensum-table th {
   opacity: 0.72;
 }
 
+/* Rótulo de presentación (lower-third) con el nombre al inicio del video */
+.video-speaker-banner {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 3.35rem;
+  z-index: 4;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border-left: 3.5px solid var(--color-accent);
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.video-speaker-banner.show-intro {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.video-speaker-banner strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.video-speaker-banner span {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #fde68a;
+  letter-spacing: 0.03em;
+  margin-top: 0.1rem;
+}
+
 .video-player {
   width: 100%;
   max-height: 440px;
