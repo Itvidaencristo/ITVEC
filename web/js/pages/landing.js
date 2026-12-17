@@ -288,6 +288,8 @@ function initScrollSpy() {
 function initRevealAnimations() {
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   const targetsSelector = [
+    '.hero-grid > div',
+    '.hero-card',
     '.stats-strip .stat-item',
     'main > section:not(.hero) .section-header',
     'main > section:not(.hero) .card',
@@ -304,13 +306,13 @@ function initRevealAnimations() {
     return;
   }
 
-  // Marcar cada bloque individual para que flote justo al entrar a la vista
+  // Marcar cada bloque individual (de arriba a abajo) para que flote al entrar a la vista
   document.querySelectorAll(targetsSelector).forEach((el) => {
     el.classList.add('reveal');
   });
 
   // Retraso escalonado dentro de cada cuadrícula o lista
-  document.querySelectorAll('.stats-grid, .grid-2, .grid-3, .steps-grid, .faq-list').forEach((grid) => {
+  document.querySelectorAll('.hero-grid, .stats-grid, .grid-2, .grid-3, .steps-grid, .faq-list').forEach((grid) => {
     Array.from(grid.children).forEach((child, idx) => {
       if (child.classList.contains('reveal')) {
         child.style.transitionDelay = `${Math.min(idx * 90, 320)}ms`;
@@ -330,10 +332,13 @@ function initRevealAnimations() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -65px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
   );
 
-  items.forEach((el) => observer.observe(el));
+  // Esperar un frame para que el navegador pinte el estado inicial antes de animar
+  requestAnimationFrame(() => {
+    items.forEach((el) => observer.observe(el));
+  });
 }
 
 function initBackToTop() {
