@@ -328,11 +328,12 @@ function initRevealAnimations() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('visible');
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+    { threshold: 0.08, rootMargin: '-20px 0px -20px 0px' }
   );
 
   // Esperar un frame para que el navegador pinte el estado inicial antes de animar
