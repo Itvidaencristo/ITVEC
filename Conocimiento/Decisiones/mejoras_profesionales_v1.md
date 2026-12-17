@@ -58,6 +58,11 @@
 9. **Unificación de Proyectos ITVEC en GitHub, Supabase y Antigravity IDE (12 de diciembre de 2026):**
    - Se transfirió el repositorio del Portal Académico a la organización oficial `Itvidaencristo/portal-academico` (`https://itvidaencristo.github.io/portal-academico/`) y se actualizó el enlace del botón **Portal Académico** en `web/index.html`.
    - Se clonó localmente en `F:\ITVEC\Portal_Academico` y se creó el espacio de trabajo unificado `F:\ITVEC\ITVEC.code-workspace` para abrir ambos proyectos juntos en Antigravity IDE.
+10. **Cumplimiento Normativo Colombia (17 de diciembre de 2026):**
+    - Se identificó formalmente al responsable en todo el sitio: **Iglesia Vida en Cristo · NIT 90031098-9 · Carrera 2b # 11a-05, Cota, Cundinamarca**.
+    - Se completó `web/privacidad.html` conforme a Ley 1581 de 2012 y Decreto 1377 de 2013 (fecha de vigencia, datos sensibles facultativos Arts. 5 y 6, plazos de 10 y 15 días hábiles Arts. 14 y 15, transferencia internacional a Supabase Art. 26 y ausencia de cookies publicitarias).
+    - Se creó `web/terminos.html` (aclaración Ley 133 de 1994 no conducente a título SNIES, tarifas e IPC, derecho de retracto 5 días hábiles Art. 47 Ley 1480 de 2011, canal PQRSD y enlace oficial a la SIC `www.sic.gov.co`).
+    - Se creó `supabase/05_cumplimiento_legal_colombia.sql` para registrar prueba auditable de autorización (`acepta_datos`, `acepta_datos_at`, `version_politica`).
 10. **Auditoría de Calidad Web — UX, Rendimiento, SEO y Analítica (12 de diciembre de 2026):**
    - **Jerarquía de CTAs:** Se dejó un único botón principal destacado para inscripciones en la portada (`btn-accent` en el Hero y `btn-primary` en la barra superior), diferenciando **Portal Académico ↗** con estilo secundario (`btn-outline-light` / `btn-outline`).
    - **UX y accesibilidad:** Se eliminó el bloqueo global de selección de texto (`user-select: none` y `selectstart`/`copy`) manteniendo protegidas únicamente las imágenes (clic derecho y arrastre), y se añadió un botón **Copiar** junto al número de Nequi/Daviplata (`3222302236`) en la portada.

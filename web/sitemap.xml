@@ -12,7 +12,12 @@
   </url>
   <url>
     <loc>https://itvidaencristo.github.io/ITVEC/privacidad.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://itvidaencristo.github.io/ITVEC/terminos.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <priority>0.4</priority>
   </url>
 </urlset>
