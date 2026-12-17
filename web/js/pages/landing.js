@@ -329,6 +329,8 @@ function initRevealAnimations() {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         } else {
+          // Si salió por arriba, al subir entrará flotando hacia abajo (.from-top)
+          entry.target.classList.toggle('from-top', entry.boundingClientRect.top < 0);
           entry.target.classList.remove('visible');
         }
       });

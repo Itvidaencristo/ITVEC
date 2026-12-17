@@ -1072,12 +1072,16 @@ table.pensum-table th {
   color: var(--color-text-muted);
 }
 
-/* Animación suave al hacer scroll */
+/* Animación suave al hacer scroll (direccional: sube al bajar, baja al subir) */
 .reveal {
   opacity: 0;
   transform: translateY(42px) scale(0.985);
   transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
+}
+
+.reveal.from-top {
+  transform: translateY(-42px) scale(0.985);
 }
 
 .reveal.visible {
