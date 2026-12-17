@@ -287,22 +287,33 @@ function initScrollSpy() {
 
 function initRevealAnimations() {
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-  const sections = Array.from(document.querySelectorAll('main > section:not(.hero), .site-footer'));
+  const targetsSelector = [
+    '.stats-strip .stat-item',
+    'main > section:not(.hero) .section-header',
+    'main > section:not(.hero) .card',
+    'main > section:not(.hero) .alert-box',
+    'main > section:not(.hero) .steps-box',
+    'main > section:not(.hero) .step-card',
+    'main > section:not(.hero) .pensum-table-wrap',
+    'main > section:not(.hero) .faq-item',
+    '.site-footer .footer-grid',
+  ].join(', ');
 
   if (!('IntersectionObserver' in window) || prefersReduced) {
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
     return;
   }
 
-  // Activar aparición progresiva en todas las secciones al hacer scroll
-  sections.forEach((sec) => sec.classList.add('reveal'));
+  // Marcar cada bloque individual para que flote justo al entrar a la vista
+  document.querySelectorAll(targetsSelector).forEach((el) => {
+    el.classList.add('reveal');
+  });
 
-  // Retraso escalonado sutil para tarjetas dentro de cuadrículas
-  document.querySelectorAll('.grid-2, .grid-3, .steps-grid, .faq-list').forEach((grid) => {
+  // Retraso escalonado dentro de cada cuadrícula o lista
+  document.querySelectorAll('.stats-grid, .grid-2, .grid-3, .steps-grid, .faq-list').forEach((grid) => {
     Array.from(grid.children).forEach((child, idx) => {
-      if (child.classList.contains('reveal') || child.classList.contains('card') || child.classList.contains('faq-item')) {
-        child.classList.add('reveal');
-        child.style.transitionDelay = `${Math.min(idx * 70, 280)}ms`;
+      if (child.classList.contains('reveal')) {
+        child.style.transitionDelay = `${Math.min(idx * 90, 320)}ms`;
       }
     });
   });
@@ -319,7 +330,7 @@ function initRevealAnimations() {
         }
       });
     },
-    { threshold: 0.05, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -65px 0px' }
   );
 
   items.forEach((el) => observer.observe(el));
