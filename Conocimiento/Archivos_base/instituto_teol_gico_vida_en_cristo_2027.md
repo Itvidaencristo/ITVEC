@@ -245,12 +245,12 @@ Se ha considerado un programa de tres años de estudios consecutivos de la palab
 | DIVISIÓN | MATERIAS | SEMESTRE | INTENSIDAD HORARIA |
 | :--- | :--- | :---: | :---: |
 | BIBLIA | APOCALIPSIS Y DANIEL | 6 | 8 |
-| TEOLOGÍA | TEOLOGÍA I (PROPIA Y BIBLIOLOGÍA) | 6 | 8 |
+| MINISTERIO | MATRIMONIO Y FAMILIA | 6 | 8 |
 | TEOLOGÍA | TEOLOGÍA II (CRISTOLOGÍA Y NEUMATOLOGÍA) | 6 | 8 |
 | MINISTERIO | TEOLOGÍA III (ANTROPOLOGÍA Y HAMARTIOLOGÍA) | 6 | 8 |
 
 * **Apocalipsis y Daniel:** Este es un estudio del fondo histórico, del simbolismo y del significado del último libro de la Biblia. Se exploran, se interpretan y se integran pasajes relacionados de Daniel y de otros libros bíblicos. Hay un enfoque pastoral para comprender, ilustrar y aplicar las perennes verdades bíblicas de este libro profético.
-* **Teología I:** Esta asignatura explora los fundamentos esenciales de la fe cristiana mediante el estudio sistemático de la revelación divina y la naturaleza de Dios. En Bibliología se examinan el origen, la inspiración, la inerrancia, la autoridad y la canonicidad de las Sagradas Escrituras como regla infalible de fe y conducta. Por su parte, la Teología Propia profundiza en la existencia, la esencia, los atributos incomunicables y comunicables, los nombres y la trinidad de Dios, ofreciendo al estudiante una base doctrinal sólida para el pensamiento teológico, la apologética y la vida ministerial.
+* **Matrimonio y Familia:** Este curso ofrece una visión práctica del matrimonio y la familia, desde el noviazgo hasta la etapa de abuelo/a. Explora cómo elegir pareja, pautas para el compromiso y la boda, principios de comunicación, satisfacción sexual, toma de decisiones, cómo ser un buen cónyuge y padre/madre, temas difíciles y los últimos años de vida. *(Reemplaza temporalmente a Teología I hasta nueva orden).*
 * **Teología II:** Esta materia examina las doctrinas teológicas de Jesucristo y el Espíritu Santo. En Cristología, profundiza en la preexistencia eterna de Cristo, la creación del universo, su encarnación virginal, la unión hipostática —siendo verdaderamente Dios y hombre— y su obra redentora mediante la muerte expiatoria, resurrección y ascensión. En Neumatología, analiza la deidad y personalidad del Espíritu Santo, sus símbolos bíblicos, su obra en la vida de Cristo y su ministerio en la salvación y santificación del creyente.
 * **Teología III:** Esta asignatura analiza la doctrina bíblica del ser humano y la naturaleza del pecado dentro de la teología sistemática. En Antropología teológica se estudian el origen de la humanidad, la creación a imagen y semejanza de Dios, su constitución integral, el mandato cultural y su propósito original. Por su parte, la Hamartiología examina la caída, la esencia, el origen y la universalidad del pecado, así como su transmisión, culpabilidad y consecuencias espirituales, morales y cósmicas, sentando las bases doctrinales para comprender la necesidad de la redención en Cristo.
 

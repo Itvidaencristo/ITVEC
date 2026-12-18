@@ -410,16 +410,32 @@
         </p>
       </div>
 
-      <div class="pensum-search-bar">
-        <label for="pensumSearch" class="skip-link">Buscar materia en el pensum</label>
-        <input
-          id="pensumSearch"
-          type="search"
-          class="pensum-search-input"
-          placeholder="Buscar materia o tema (ej. Biblia, Evangelismo, Liderazgo...)"
-          autocomplete="off"
-        />
-        <button id="pensumSearchClear" type="button" class="btn btn-outline btn-sm hidden">Limpiar</button>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; margin-bottom: 1.25rem;">
+        <div class="pensum-search-bar" style="margin-bottom: 0; flex: 1; min-width: 260px;">
+          <label for="pensumSearch" class="skip-link">Buscar materia en el pensum</label>
+          <input
+            id="pensumSearch"
+            type="search"
+            class="pensum-search-input"
+            placeholder="Buscar materia o tema (ej. Biblia, Evangelismo, Liderazgo...)"
+            autocomplete="off"
+          />
+          <button id="pensumSearchClear" type="button" class="btn btn-outline btn-sm hidden">Limpiar</button>
+        </div>
+        <a
+          href="./assets/Pensum_ITVEC_2027.pdf"
+          download="Pensum_ITVEC_2027.pdf"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-primary btn-sm"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Descargar Pensum (PDF)
+        </a>
       </div>
       <div id="pensumTabs" class="tabs" role="tablist"></div>
       <div id="pensumContent"></div>
@@ -711,6 +727,6 @@
     <span>Dudas por WhatsApp</span>
   </a>
 
-  <script type="module" src="./js/pages/landing.js?v=22"></script>
+  <script type="module" src="./js/pages/landing.js?v=23"></script>
 </body>
 </html>

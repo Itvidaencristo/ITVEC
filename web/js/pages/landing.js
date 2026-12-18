@@ -1,5 +1,5 @@
 import { APP_CONFIG } from '../config.js';
-import { DOCENTES, PENSUM_SEMESTRES } from '../data/pensum-data.js';
+import { DOCENTES, PENSUM_SEMESTRES } from '../data/pensum-data.js?v=23';
 import { initContentProtection } from '../services/protect.js';
 import { initAnalytics } from '../services/analytics.js';
 

@@ -267,11 +267,11 @@ export const PENSUM_SEMESTRES = [
           'Fondo histórico, simbolismo profético e integración bíblica con enfoque pastoral.',
       },
       {
-        division: 'TEOLOGÍA',
-        nombre: 'Teología I (Propia y Bibliología)',
+        division: 'MINISTERIO',
+        nombre: 'Matrimonio y Familia',
         horas: 8,
         descripcion:
-          'Revelación, inspiración, autoridad de las Escrituras, esencia y atributos de Dios.',
+          'Visión práctica del matrimonio y la familia, desde el noviazgo hasta la etapa de abuelos: elección de pareja, compromiso, comunicación, intimidad, crianza, toma de decisiones, retos familiares y los últimos años de vida.',
       },
       {
         division: 'TEOLOGÍA',

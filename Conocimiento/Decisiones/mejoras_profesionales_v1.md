@@ -63,6 +63,9 @@
     - Se completó `web/privacidad.html` conforme a Ley 1581 de 2012 y Decreto 1377 de 2013 (fecha de vigencia, datos sensibles facultativos Arts. 5 y 6, plazos de 10 y 15 días hábiles Arts. 14 y 15, transferencia internacional a Supabase Art. 26 y ausencia de cookies publicitarias).
     - Se creó `web/terminos.html` (aclaración Ley 133 de 1994 no conducente a título SNIES, tarifas e IPC, derecho de retracto 5 días hábiles Art. 47 Ley 1480 de 2011, canal PQRSD y enlace oficial a la SIC `www.sic.gov.co`).
     - Se creó `supabase/05_cumplimiento_legal_colombia.sql` para registrar prueba auditable de autorización (`acepta_datos`, `acepta_datos_at`, `version_politica`).
+11. **Pensum Descargable en PDF y Ajuste Sexto Semestre (18 de diciembre de 2026):**
+    - Se creó el folleto oficial descargable `web/assets/Pensum_ITVEC_2027.pdf` (3 páginas con logo ITVEC, 6 semestres completos y pie legal) y se agregó el botón **"Descargar Pensum (PDF)"** en la sección `#pensum` de `web/index.html`.
+    - Se reemplazó **Teología I** por **Matrimonio y Familia** (División: Ministerio, 8 h) en el Sexto Semestre tanto en el PDF como en `web/js/data/pensum-data.js` y en el archivo base `Conocimiento/Archivos_base/instituto_teol_gico_vida_en_cristo_2027.md` hasta nueva orden.
 10. **Auditoría de Calidad Web — UX, Rendimiento, SEO y Analítica (12 de diciembre de 2026):**
    - **Jerarquía de CTAs:** Se dejó un único botón principal destacado para inscripciones en la portada (`btn-accent` en el Hero y `btn-primary` en la barra superior), diferenciando **Portal Académico ↗** con estilo secundario (`btn-outline-light` / `btn-outline`).
    - **UX y accesibilidad:** Se eliminó el bloqueo global de selección de texto (`user-select: none` y `selectstart`/`copy`) manteniendo protegidas únicamente las imágenes (clic derecho y arrastre), y se añadió un botón **Copiar** junto al número de Nequi/Daviplata (`3222302236`) en la portada.
